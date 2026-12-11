@@ -95,8 +95,8 @@ $(DIS)/%.skool: $(DIS)/%.ctl $(OUT)/%.img
 	$(VENV)/bin/sna2skool.py -H -o 0 -c $(DIS)/$*.ctl $(OUT)/$*.img > $@
 
 html: $(DIS)/tasword.skool $(DIS)/tasspell.skool
-	$(VENV)/bin/skool2html.py -H -d $(OUT)/html $(DIS)/tasword.skool
-	$(VENV)/bin/skool2html.py -H -d $(OUT)/html $(DIS)/tasspell.skool
+	$(VENV)/bin/skool2html.py -H -c "Game/Game=Tasword +3" -d $(OUT)/html $(DIS)/tasword.skool
+	$(VENV)/bin/skool2html.py -H -c "Game/Game=Tas-Spell +3" -d $(OUT)/html $(DIS)/tasspell.skool
 
 clean:
 	rm -rf $(OUT)/disks $(OUT)/tasword-? $(OUT)/tasspell-? $(OUT)/basic.done \
