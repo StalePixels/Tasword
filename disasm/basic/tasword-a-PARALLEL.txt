@@ -1,0 +1,14 @@
+   1 REM serial to parallel
+   2 CLS : PRINT "If the message": PRINT "'File already exists' appears"
+   3 PRINT "it was not necessary to run"
+   4 PRINT "this program."
+  10 MOVE "a:run" TO "a:runs"
+  20 MOVE "a:runp" TO "a:run"
+  30 CLS : PRINT "This side of the disc will now"
+  40 PRINT "drive all parallel printers."
+  50 PRINT "It cannot drive serial printers."
+  60 PRINT : PRINT
+  70 PRINT "To drive serial printers"
+  80 PRINT "you must LOAD 'SERIAL'"
+  90 PRINT "see the Tasword README file"
+ 100 PRINT "for details"

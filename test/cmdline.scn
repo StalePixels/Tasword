@@ -1,0 +1,15 @@
+# Starts TASWORD at the NextZXOS command line with a file named after it,
+# a quoted long name with spaces, typed after the menu; the steps are in
+# cmdline.lua, which starts it again with a short name and a missing one.
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+put $TW_ROOT/test/cmdline1.txt /tasword/short.txt
+put $TW_ROOT/test/cmdline2.txt /tasword/long.txt
+autostart CD "/tasword"
+autostart .cp long.txt "A long name with spaces.txt"
+autostart REM end
+key 12 l
+key 14 .TASWORD "A long name with spaces.txt"{ENTER}
+no-network
+mame -nothrottle
+seconds 600
+timeout 600

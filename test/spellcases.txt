@@ -1,0 +1,148 @@
+# Tas-Spell cases for spellsim.py and spell.lua. Each case starts at
+# Tasword's editor with the text cleared, then:
+#   text TEXT       typed into the editor (joined)
+#   file NAME       a text file of the Tasword disk, side A, loaded instead
+#   user NAME WHAT  a user dictionary in the folder: 'disk' (USER.DCT from
+#                   the Tas-Spell disk), 'empty', or words with commas
+#   nodict NAME     the file is not in the folder (the port's dictionary is
+#                   in the program, so only a user dictionary)
+#   keys TEXT       Tas-Spell's keys from its menu on (main menu K first);
+#                   they end with EDIT at its menu. For an extw case, the
+#                   keys for TC4's prompts.
+#   extw TEXT       keys in the editor, then EXT W
+# Keys as simcmp.py takes them: characters, {ENTER}, {EDIT}, {DELETE},
+# {RIGHT}, {DOWN}.
+
+case extw-nouser
+nodict USER.DCT
+text the qwzk
+extw {LEFT}{LEFT}
+keys x
+
+case menu
+keys {EDIT}
+
+case word-found
+keys chello{ENTER}n{EDIT}
+
+case word-sugg
+keys chelo{ENTER}yyn{EDIT}
+
+case word-sugg-no
+keys cspelling{ENTER}n{ENTER}yny{EDIT}{EDIT}
+
+case word-more
+keys cneccessary{ENTER}yyy{EDIT}{EDIT}
+
+case word-single
+keys ca{ENTER}yb{ENTER}n{EDIT}
+
+case word-apos
+keys c'tis{ENTER}yco'clock{ENTER}yyn{EDIT}
+
+case word-nobucket
+keys cqxz{ENTER}yyn{EDIT}
+
+case word-zw
+keys czwieback{ENTER}ny{EDIT}{EDIT}
+
+case word-long
+keys cabcdefghijklmnopqrstuvwx{ENTER}yyn{EDIT}
+
+case word-delete
+keys cxx{DELETE}{DELETE}{DELETE}hat{ENTER}n{EDIT}
+
+case anagram
+keys atears{ENTER}ylisten{ENTER}n{EDIT}
+
+case anagram-none
+keys aqzx{ENTER}{ENTER}yz{ENTER}{ENTER}n{EDIT}
+
+case anagram-apos
+keys ait's{ENTER}{EDIT}
+
+case wild
+keys wh?llo{ENTER}yc?t{ENTER}n{EDIT}
+
+case wild-pages
+keys w?a?e{ENTER}yyn{EDIT}
+
+case wild-first
+keys w?zz{ENTER}n{EDIT}
+
+case wild-second
+keys wq?{ENTER}n{EDIT}
+
+case wild-end
+keys wzw???????{ENTER}{ENTER}{EDIT}
+
+case view
+keys vhello{ENTER}{RIGHT}{RIGHT}x{EDIT}zwi{ENTER}{ENTER}{EDIT}
+
+case view-end
+keys vzz{ENTER}{ENTER}{EDIT}
+
+case user-view
+keys uv{ENTER}{EDIT}{EDIT}
+
+case user-add
+user U1.DCT WORDS,ALPHA,ZEBRA
+keys ucu1.dct{ENTER}amiddle{ENTER}aaardvark{ENTER}azzz{ENTER}aalpha{ENTER}{ENTER}v{ENTER}{EDIT}{EDIT}
+
+case user-delete
+user U2.DCT ALPHA,MIDDLE,WORDS,ZEBRA
+keys ucu2.dct{ENTER}dmiddle{ENTER}dnone{ENTER}{ENTER}v{ENTER}{EDIT}{EDIT}
+
+case user-create
+keys ucnew.dct{ENTER}yanewword{ENTER}v{ENTER}{EDIT}{EDIT}
+
+case user-nocreate
+keys ucnone.dct{ENTER}nv{ENTER}{EDIT}{EDIT}
+
+case user-25
+user U3.DCT AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP,AQ,AR,AS,AT,AU,AV,AW,AX,AY
+keys ucu3.dct{ENTER}abc{ENTER}{ENTER}v{ENTER}{EDIT}{EDIT}
+
+case text-typed
+text The quik brown fox jumpd over the lazzy dog. A b c I x. Its O'Clock and zwieback.
+keys tnn{ENTER}{EDIT}
+
+case text-single
+text a b c i x yy zz
+keys tny{ENTER}{EDIT}
+
+case text-user
+text Tasman and Tasword write auto inv ltd words.
+keys tnn{ENTER}{EDIT}
+
+case text-tutor
+file TUTOR.TXT
+keys tnny{ENTER}{EDIT}
+
+case text-twice
+text spel chek
+keys tnn{ENTER}tnn{ENTER}{EDIT}
+
+case extw-found
+text the word hello here
+extw {LEFT}{LEFT}{LEFT}{LEFT}{LEFT}{LEFT}{LEFT}
+
+case extw-notfound
+text the word helo here
+extw {LEFT}{LEFT}{LEFT}{LEFT}{LEFT}{LEFT}{LEFT}
+
+case extw-user
+text tasman
+extw {LEFT}
+
+case extw-apos
+text it's
+extw {LEFT}
+
+case text-printer
+text The quik brown fox jumpd over the lazzy dog.
+keys tyn{ENTER}{EDIT}
+
+case text-user24
+text auto zzq zzq zzq tasword
+keys tnn{ENTER}{EDIT}

@@ -1,0 +1,512 @@
+# Annotation of the disassembly; mkctl.py gives the format.
+# ADDR	KIND	LABEL	PART	TITLE
+# PART: sys (paging, +3DOS, start-up), key (keyboard, interrupt), display, help, buffer (text store), edit, block, find, format, file, menu, custom, print, merge.
+# A title that starts HW:, ROM: or DOS: marks code that touches the hardware, the ROM or +3DOS.
+62D4	c	SV_START	sys	Service table slot: start-up entry (RANDOMIZE USR 25300): 0x6629
+62D7	c	SV_MENU	sys	Service table slot: main menu: 0x6FD9
+62DA	c	PRN_VECTOR	print	Jump-table slot: JP 0x8890, the printer output routine. The RUN loader reads its target from 0x62DB (line 150); RUNP pokes JP 0x5CCB over the first three bytes of 0x8890 itself (line 160)
+62DD	c	SV_NUM5	sys	Service table slot: HL as five decimal digits at DE, leading zeros blanked: 0x66CD
+62E0	c	SV_NUM4	sys	Service table slot: HL as four decimal digits at DE: 0x66CA
+62E3	c	SV_INPUT	sys	Service table slot: line input: 0x6743
+62E6	c	-	sys	Service table slot: 0x6724
+62E9	c	SV_LINELEN	sys	Service table slot: length of the 128-byte line at HL without trailing spaces, in C; Z when blank: 0x6716
+62EC	c	SV_PRSTR	sys	Service table slot: print the 0xFF-terminated string at HL: 0x7D72
+62EF	c	SV_BORDER1	sys	Service table slot: border colour 1: 0x68B5
+62F2	c	SV_BORDER2	sys	Service table slot: border colour 2: 0x68BB
+62F5	c	SV_CLRROW	sys	Service table slot: blank screen row L: 0x68A6
+62F8	c	-	sys	Service table slot: 0x66A6
+62FB	c	-	sys	Service table slot: 0x6991
+62FE	c	SV_PAGEIN	sys	Service table slot: page in the text bank selected by 0x64C5: 0x6D14
+6301	c	SV_INCDE	sys	Service table slot: DE+1 in text-bank space: 0x6CC6
+6304	c	SV_INCHL	sys	Service table slot: HL+1 in text-bank space: 0x6CEC
+6307	c	SV_DECHL	sys	Service table slot: HL-1 in text-bank space: 0x6CD1
+630A	c	SV_MAP	sys	Service table slot: map a text address to bank and 0xC000 address: 0x6CF7
+630D	c	SV_UNMAP	sys	Service table slot: map a paged address back to a text address: 0x6D32
+6310	c	SV_STATS	sys	Service table slot: recompute the text sizes: 0x6E36
+6313	c	SV_COUNT	sys	Service table slot: count lines and words in a range: 0x6F3A
+6316	c	SV_MOVEUP	sys	Service table slot: move bank text up: 0x6D69
+6319	c	SV_MOVEDN	sys	Service table slot: move bank text down: 0x6DCB
+631C	c	SV_FROMBANK	sys	Service table slot: copy bank text to memory: 0x6F83
+631F	c	SV_TOBANK	sys	Service table slot: copy memory to bank text: 0x6F9F
+6322	c	SV_PRAT	sys	Service table slot: print a string at a position given inline: 0x7D62
+6325	c	-	sys	Service table slot: 0x7D36
+6328	c	-	sys	Service table slot: 0x70EB
+632B	c	SV_PRCH	sys	Service table slot: print one character, codes from 0xA0 with the 0xD900 glyphs: 0x7D7C
+632E	c	SV_PRNUM	sys	Service table slot: print HL in decimal: 0x8197
+6331	c	SV_CLEARTEXT	sys	Service table slot: clear the text: 0x7DAB
+6334	c	-	sys	Service table slot: 0x80E3
+6337	c	-	sys	Service table slot: 0x7FE7
+633A	c	-	sys	Service table slot: 0x7C92
+633D	c	SV_SETHEAD	sys	Service table slot: write the PLUS3DOS header fields of file 0x0F: 0x7BE4
+6340	c	SV_CLRHF	sys	Service table slot: blank the header and footer lines 0xE600-0xE6FF: 0x6FCB
+6343	c	-	sys	Service table slot: 0x7E40
+6346	c	-	sys	Service table slot: 0x7DF9
+6349	c	-	sys	Service table slot: 0x7E60
+634C	c	-	sys	Service table slot: 0x6A97
+634F	c	SV_WAITKEY	sys	Service table slot: wait for a key: 0x68C0
+6352	c	SV_GETKEY	sys	Service table slot: take a key if one is ready (carry set): 0x68CA
+6355	c	SV_IM2	sys	Service table slot: set up IM 2 and the key queue: 0x68DA
+6358	c	SV_REPEAT	sys	Service table slot: set the key repeat delay and rate: 0x690B
+635B	c	SV_AT	sys	Service table slot: PRINT AT L,H: 0x6912
+635E	c	SV_INK	sys	Service table slot: INK from colour slot A: 0x6927
+6361	c	SV_PAPER	sys	Service table slot: PAPER from colour slot A: 0x6940
+6364	c	-	sys	Service table slot: 0x6958
+6367	c	-	sys	Service table slot: 0x695F
+636A	c	SV_OPEN	sys	Service table slot: open a file for reading: 0x69A0
+636D	c	SV_CLOSE	sys	Service table slot: close file 0x0F: 0x6A79
+6370	c	SV_CREATE	sys	Service table slot: open a file for writing: 0x6A83
+6373	c	SV_CLS	sys	Service table slot: clear the screen: 0x6980
+6376	c	SV_POSN	sys	Service table slot: print position as column, row: 0x6703
+6379	c	SV_SETCOL	sys	Service table slot: set colour slot A to B: 0x691A
+637C	c	SV_GETBYTE	sys	Service table slot: read the next file byte: 0x69FA
+637F	c	SV_READ	sys	Service table slot: read a whole file to HL in bank C: 0x6A9D
+6382	c	SV_KEYQ	sys	Service table slot: empty the key queue: 0x68F3
+6385	c	SV_CAT	sys	Service table slot: catalogue: 0x6AD8
+6388	b	CURCOL	edit	Cursor column in the line, 0-127
+6389	b	CURROW	edit	Cursor row in the edit window (0 = first text row)
+638A	b	-	edit	Work byte of the word-wrap and insert code
+638B	b	TOPLINE	buffer	Document line number of the first window row; incremented when a line leaves the window at the top (0xA608), decremented when one comes back (0xA6CB)
+638D	b	LINESBELOW	buffer	Number of lines in the after-gap text, below the window
+638F	b	CURSORCH	display	Character drawn as the cursor; the normal shape is the setting at 0x63FC, 0x8F while a typed word is about to wrap (0xB767), 0x9F in the second character set (0xCA61)
+6390	b	-	display	Row countdown used by the 64-column row drawer 0xA84F for the help rows (taken from 0x64C3)
+6391	b	ED_TMP	data	Scratch: saved column / search width (find), work byte of several editor commands
+6392	b	WRAP_STATE	data	Word-wrap state after the cursor reached the right margin: 0 last char was a space, 1 inside a word, 2 second space after punctuation allowed, 3 last char punctuation (set at 0xB77D)
+6393	b	WRAP_CHAR	data	The character typed while a wrap is pending (0xB7CE)
+6394	b	JUST_SPARE	data	Spaces left over on a compressed line (0xC2CC): width minus text length, used by rejustify
+6395	b	PAN64	display	First line column shown in 64-column mode (0xA7F1 keeps the cursor inside columns PAN64 to PAN64+63)
+6396	b	PAN32	display	First line column shown in 32-column mode (0xA5BE keeps the cursor inside columns PAN32 to PAN32+31)
+6397	b	LMARGIN	edit	Left margin column
+6398	b	RMARGIN	edit	Right margin column + 1 (a typed character at this column starts word wrap, 0xB74E)
+6399	b	TABS	edit	Tab stops: up to 20 column bytes, 0xFF for an unused slot, 0xFE ends the list (read by the ruler builder 0xAAB0); 0x66A6 copies them to 0x64A7 as the defaults that save Tasword keeps
+63AD	b	HELPOFS	help	First help row shown in the help area, 0-30 in steps of 6 (TRUE VIDEO 0xA946 back, INV VIDEO 0xA955 on)
+63AE	b	PGBRK	display	Page-break display: bit 0 on (toggled by EXT SYM B, 0xA934); 0xFF while the full help page shows
+63AF	b	GAPLO	buffer	Text address of the gap start: the before-gap text is 0x63F6 up to GAPLO
+63B1	b	GAPHI	buffer	Text address of the gap end: the after-gap text runs from GAPHI+1 to 0x64A5
+63B3	b	RULERMSG	display	When 1-4, the ruler row shows the prompt at 0xCD48, 0xCEE1, 0xCF05 or 0xCF29 (0xAACD)
+63B4	b	TEXTCHARS	buffer	Characters in the bank text (before-gap plus after-gap), set by 0x6E36; the main menu shows TEXTCHARS - TEXTLINES as chars
+63B6	b	-	buffer	Set by 0x6E36: 0x64A5+1 when the text is all before the gap, else the after-gap start
+63B8	b	TEXTFREE	buffer	Free bytes in the text area, shown by the main menu as "chars free"
+63BA	b	WORDS	buffer	Word count of the text outside the window: words of a line are added when it leaves the window (0xA5EA) and taken off when it comes in (0xA66B)
+63BC	b	TEXTLINES	buffer	Line count (0x00 terminators) of the bank text
+63D1	b	BLINK	display	Cursor blink counter: 0xC7C6 takes 10 off per main-loop pass and toggles the cursor when it goes below zero
+63D3	b	CURSAVE	display	The 8 screen bytes under the cursor while the cursor shows (0xA7E8 saves, 0xA7DF puts back)
+63E5	b	BLK_START	data	Bank address of the block start marker 0xF0 (found by 0xBCC5); 0x63E7 the end marker 0xF1
+63E9	b	JUST_LINE	data	Rejustify work: window address of the line being filled (0x63EB: its fill pointer)
+63F2	b	DRIVE	data	Current drive: 1 = A, 2 = B, 0x0D = M (RAM disc); the letter shown is this + 0x40. Default 1
+63F3	b	FILEOP	data	File option in progress: 0 load, 1 merge, 2 data merge file, 3 data merge read, 0xFF view; also 0 print, 2 print with merge (0x6FEE/0x6FEA)
+63F4	b	PAGE_LINES	custom	Text lines on a page (customise L "No. text lines on page"). Default 50
+63F5	b	PRT_LMARGIN	custom	Left print margin (print option list 0x8B97). Default 0
+63F6	b	TEXTSTART	buffer	Text address of the first text byte (copied from 0x63F8 by Clear text, 0x7DB1)
+63F8	b	TEXTBASE	buffer	Text area start: RAM-disc size x 512 + 0x0801, set at start-up (0x666A)
+63FC	b	CURSOR_CH	custom	Cursor shape: the character code drawn as the cursor (customise P); values below 0x20 become 0x8C (0x9991). Default 0x8C
+63FD	b	BORDER1	custom	Border colour 1 (customise P), set by 0x68B5. Default 7
+63FE	b	BORDER2	custom	Border colour 2 (customise P), set by 0x68BB during disc and print work. Default 7
+63FF	b	PAPER	custom	Paper colour (customise P), colour slot 0 at start-up (0xB33E). Default 7
+6400	b	PEN1	custom	Pen colour 1 (customise P), colour slot 1. Default 0
+6401	b	PEN2	custom	Pen colour 2 (customise P), colour slot 2. Default 4
+6402	b	LINE_SPACING	custom	Print line spacing (print option list). Default 1
+6404	b	DEF_LMARGIN	custom	Default left margin, 0-based; entered 1-based and stored minus 1, at most 0x7E (0x99A8). Default 0
+6405	b	DEF_RMARGIN	custom	Default right margin: above the left margin and at most 0x80 (0x99BE). Default 64
+6406	b	LAYOUT	custom	Page layout (customise L), one byte each: 0x6406 top page no. to header, 0x6407 header to text, 0x6408 text to footer, 0x6409 footer to bottom page no. Defaults 2, 3, 3, 2
+640A	b	START_PAGE	custom	Start page number (print option list). Default 1
+640C	b	COPIES	custom	Number of copies (print option list). Default 1
+640E	b	MERGE_CH	custom	Data merge character (customise P). Default 0x26 '&'
+640F	b	NAMEBUF	file	File name buffer: length byte, then the name from 0x6410, ended by 0xFF (0x7989). Shared with the undelete store: 0xFF here means 0x6410-0x648F holds the last line deleted with EXT DELETE, so a file name prompt loses it
+644F	b	FNAME_OLD	file	Rename: the old name, copied from 0x640F (0x7087)
+6490	b	LAST_FNAME	file	Last name loaded or saved (length byte, then name), recalled with TRUE VIDEO in the name prompt (0x7954) and shown as "TRUE VID saves as:"
+64A0	b	FILEPRINT_CH	custom	File print character (customise P): a text whose first character is this is a list of files to print. Default 0x24 '$'
+64A3	b	BLKMARKS	block	0xF0 when a block start marker line is in the text (also set by load on a 0xF0 byte, 0x7B67); 0x64A4 is 0xF1 for the end marker
+64A4	b	LOAD_F1	data	Set to 0xF1 when a loaded file holds a 0xF1 byte (0x7B6F)
+64A5	b	TEXTEND	buffer	Text address of the last text byte: 0xFFFE in the image; start-up sets it below a loaded tasprint.bin (0xB2EF)
+64A7	b	TABS_SAVED	custom	Saved tab stops: up to 20 column numbers, 0xFF after the last; copied from the working set 0x6399 by save Tasword (0x66AC). Default every 10 columns from 9
+64BB	b	SAVED_FLAGS	custom	Saved copies of the flag system variables: 0x64BB-0x64BC = 0x5C0B-0x5C0C, 0x64BD = 0x5C38, 0x64BE-0x64BF = 0x5C76-0x5C77; put back at start-up (0x6633) and saved before BASIC or save Tasword (0x66B7). Defaults 0x20, 0x08, 0x00, 0x02, 0x00
+64C0	b	WINROWS	display	Text rows in the edit window: 22 with the help area off, 15 with it on
+64C1	b	WINTOP	display	Address of the first text row of the window: 0x9800 with the help area off, 0x9B80 with it on
+64C3	b	HELPROWS	display	Screen rows above the text rows: 0, or 7 (six help rows and the bar from 0xCDD5)
+64C5	b	BANKSEL	buffer	Text bank selector 0-3 for the bank table 0x6D2D; 4 when no text bank is paged
+64C6	b	WIDTH	data	Line width between the margins: (0x6398)-(0x6397), set at 0xAC13
+64C7	b	FULLSTOP_SP	custom	Spaces after full stops, 1 or 2 (0x99EF). Default 1
+64C8	b	RAMDISC	custom	RAM disc size in 512-byte sectors: 0, or 8 to 120 (0x9A06). Default 0
+64C9	b	DOSHDR	file	Copy of the 8 PLUS3DOS header bytes of the open file (0x69C9): type, length, param1, param2
+64D1	b	BAUD_IX	custom	Baud rate index 0-7 into the list 50-9600 (0x9AF7). Default 7 (9600)
+64D2	b	BAUD_CONST	custom	Baud rate constant from the table 0x9B0E (0x9B08). Default 0x000B
+64D4	b	STOP_BITS	custom	Number of stop bits (customise C). Default 2
+64D5	t	YN_CHARS	data	Letter pairs for two-way settings: "NY" (0x64D5), "PS" (0x64D7), "MS", "CS", "TB", "SP"
+64E1	t	FN_TASPRINT	file	"tasprint.bin", 0xFF-ended: optional printer driver read at start-up (0xB2DD)
+64EE	t	FN_TC4	file	"TC4.BIN", 0xFF-ended: Tas-Spell's resident part, read at start-up (0xB307)
+64F6	b	FIND_KEYS	data	Answer pairs for the find prompts: 0x64F6/0x64F7 W/P, 0x64F8/0x64F9 S/A; 0x64D5/0x64D6 hold N/Y
+64FA	b	FIND_ANS	data	Find answers: 0x64FA word/part, 0x64FB ignore case, 0x64FC selective/all
+64FD	b	FIND_STR	data	Search string: length byte then up to 63 characters (upper-cased at 0xAEED when case is ignored)
+653D	b	REPL_STR	data	Replacement string: length byte then the characters (length 0 = find only)
+657D	b	FIND_PTR	data	Find: bank address reached in the text after the gap; 0x657F/0x6581 bank address and line of the paragraph start kept for reformatting after a replace
+6583	b	AUTO_INS	data	Bit 0: auto-insert mode (EXT SS+O, 0xB5AB)
+6585	b	BLK_MODE	data	Block command: 0 move (EXT M), 1 copy (EXT C), 2 copy and keep markers (EXT O)
+6587	b	LINE_BUF	data	128-byte line work buffer: compressed line for justify (0xC269), centre (0xC1DA)
+6619	c	BYTE_OUT_V	file	JP 0x6A35: the file byte writer as a jump
+661C	b	RESTART_V	sys	Where 0x6629 continues: 0x664F for a cold start (set by 0x66A6 before save Tasword), 0x6675 for a return from BASIC (set at 0x667E)
+6625	b	FBUF_IX	file	Index into the 512-byte file buffer at 0x9800 (0x0200 = buffer empty, read next on the next byte)
+6627	b	SAVED_TADDR	sys	BASIC's T_ADDR (0x5C74), saved at start and put back before the return to BASIC
+6629	c	START	sys	DOS: Entry (RANDOMIZE USR 25300): DOS_SET_DRIVE to drive 0x63F2, saves T_ADDR, restores the flag system variables from 0x64BB-0x64BF, then JP (0x661C)
+664F	c	COLD_START	sys	DOS: Cold start: DOS_SET_1346 (cache D=0 E=4 sectors, RAM disc from sector 4, L = 0x64C8 sectors); text base 0x63F8 = 0x64C8 x 512 + 0x0801; CALL 0xA400 (TC1 start-up) then the menu loop
+6672	c	MENU_LOOP	sys	Main loop: 0xA403 (re-enter the editor), 0x68DA (IM 2 on), border, main menu 0x62D7. Menu result A: 0 = into BASIC (IM 1, DF_SZ 2, save flags 0x66B7, T_ADDR back, ERR_NR 0xFF, RST 8 / 0xFF "OK"), 1 = back to the text (0x6672), 2 = menu again (0x6678)
+66A6	c	SET_COLD	sys	Before save Tasword: restart vector 0x661C = 0x664F, tab stops 0x6399 -> 0x64A7 (20 bytes), then 0x66B7
+66B7	c	SAVE_FLAGS	sys	Copies the flag system variables 0x5C0B-0x5C0C, 0x5C38 and 0x5C76-0x5C77 into 0x64BB-0x64BF
+66CA	c	NUM4	display	Writes HL as four decimal digits at DE, then blanks leading zeros
+66CD	c	NUM5	display	Writes HL as five decimal digits at DE, then blanks leading zeros
+6716	c	LINELEN	edit	Length of the 128-byte line at HL without trailing spaces, in C; Z when the line is all spaces
+6724	c	PROMPT_CURSOR	menu	ROM: Prints the prompt cursor with RST 0x10: 0x8C, 0x8F with CAPS LOCK (0x5C6A bit 3), 0x9E in graphics mode (0x5C41 bit 1), 0x9F with the second character set (0x5C0B bit 4); then backspace
+6743	c	LINE_INPUT	menu	ROM: One-line text input at screen position HL into DE, max A chars, B already there; ends on any key in the 0-ended list at (0x63CC), returns it in A and the length in C. DELETE, cursor left/right; GRAPH cancels and SYMBOL SHIFT S toggles the second character set (codes below 0x6E get + 0x80); digits only when 0x5C38 bit 4 is set (ROM 0x2D1B); flashing cursor by the countdown 0x63D1
+6895	c	REPRINT	menu	Reprints B characters from DE with 0x7D7C and returns the print position
+68A6	c	CLEAR_ROW	menu	ROM: Clears screen row L with 32 spaces (RST 0x10)
+68B5	c	BORDERA	display	HW: OUT (0xFE) with the border colour 0x63FD
+68BB	c	BORDERB	display	HW: OUT (0xFE) with the border colour 0x63FE
+68C0	c	WAITKEY	key	Waits for a key from GETKEY; clears MODE bit 0 (extend mode) after it
+68CA	c	GETKEY	key	Takes the key in LAST_K 0x5C08 when FLAGS bit 5 says one is new; carry set with the code in A
+68DA	c	SETIM2	key	HW: builds the IM 2 vector table 0x9500-0x9600 (all 0x97, I = 0x95, so every interrupt goes to 0x9797) and selects IM 2; then empties the key queue
+68F3	c	KEYQCLR	key	Empties the key queue (pointer 0x97BA back to 0x979A)
+6902	c	SETIM1	key	HW: IM 1, I = 0x3F (for BASIC)
+690B	c	SETREPEAT	key	Key repeat: H to REPDEL, L to REPPER (0x5C09-0x5C0A)
+6912	c	PRAT	display	ROM: PRINT AT L,H through RST 0x10
+691A	c	SETCOLOUR	display	Sets colour slot A (table 0x6923) to B
+6923	b	COLOURS	display	Colour slots: pen colour 1, pen colour 2, paper colour, and a fourth slot; start-up fills them from the settings 0x63FF-0x6401 (0xB33E)
+6927	c	SETINK	display	Sets the INK of ATTR_P and ATTR_T (0x5C8D, 0x5C8F) from colour slot A
+6940	c	SETPAPER	display	Sets the PAPER of ATTR_P and ATTR_T from colour slot A
+6958	c	PLOT_AT	menu	Sets COORDS (0x5C7D) to (E, L) for the next DRAW
+695F	c	DRAW_LINE	menu	ROM: Draws a line by (E, L) signed from COORDS with the ROM's DRAW-LINE 0x24BA (menu boxes)
+6980	c	CLS	menu	ROM: CLS (0x0D6B) with DF_SZ 2, opens channel 2 (0x1601), DF_SZ 1
+6991	c	SPOOL_RESET	sys	Sets 0x5C76 bit 3 and empties the print spool (read and write pointers 0x9793/0x9795 = 0xC000)
+69A0	c	FOPEN_READ	dos	DOS: DOS_OPEN file 15 for reading (open action 1: with header; error if missing), the 0xFF-ended name at HL; 0x64C9 = 0xFF; buffer empty; DOS_REF_HEAD and, if the file has a header, copies 8 header bytes to 0x64C9 (bank 7 paged for the copy). Carry = open; A = file type
+69E0	c	REF_HEAD	dos	DOS: DOS_REF_HEAD for file 15; HL = the header data (IX)
+69EB	c	WRONG_TYPE	file	"Wrong file type" and close (0x6A6F)
+69FA	c	FGETC	file	DOS: Next byte of file 15 in A through the 512-byte buffer 0x9800 (DOS_READ 512 bytes into 0x9800, bank 0); a short last read puts 0x1A after the data. Z when the byte is 0x1A
+6A35	c	FPUTC	file	DOS: Puts A into the 512-byte buffer 0x9800; writes it with DOS_WRITE (file 15) when full or when A is 0x1A
+6A6F	c	FABANDON	dos	DOS: DOS_ABANDON file 15
+6A79	c	FCLOSE	dos	DOS: DOS_CLOSE file 15; on an error DOS_ABANDON
+6A83	c	FOPEN_WRITE	dos	DOS: DOS_OPEN file 15 for writing: open action 3 (an old file of that name becomes .BAK), create action 1 (with a header); buffer empty
+6A97	c	FDELETE	dos	DOS: DOS_DELETE the name at HL
+6A9D	c	FREAD_ALL	dos	DOS: DOS_READ file 15: (0x64CA) bytes (the header length) to HL in bank C
+6AAC	c	FWRITE_HDR	dos	DOS: Writes a file from a descriptor at DE (type, length, load address): sets the header (0x7BE4), then DOS_WRITE length bytes from HL, bank 0
+6AD2	c	FRENAME	dos	DOS: DOS_RENAME HL (old) to DE (new)
+6AD8	c	CATALOGUE	file	DOS: ROM: Disc catalogue unless suppressed (0x5C0C bit 6): DOS_CATALOG of "*.*" (0x6BE0) into 0x9800 (64 names), names printed 8.3 three to a row with RST 0x10; scrolls the screen's top third itself when full (0x6B53, after "scroll?" through ROM message 0x0CF9); then DOS_FREE_SPACE and "K bytes free  Drive X"
+6BA9	c	SCROLL_PIX	menu	HW: Moves A bytes per pixel line for 8 pixel lines (catalogue scroll, writes the ULA screen)
+6BBF	c	PRINT_83	file	ROM: Prints a catalogue name: 8 characters, ".", 3 characters, 4 spaces
+6BE0	t	CAT_PATTERN	file	"*.*" and the "K bytes free" texts of the catalogue
+6C16	c	DOSCALL	sys	DOS: call the +3DOS routine whose address follows the CALL (2 bytes). Pages in RAM bank 7 and ROM 2 through port 0x7FFD (BANKM 0x5B5C), runs the routine with 0x6C4F as its return address; A and HL pass through
+6C4F	c	DOSRET	sys	HW: return path of DOSCALL. Puts back the 0x7FFD paging. On an error (carry clear) other than 0x17/0x19, selects ROM 0 through port 0x1FFD (BANK678 0x5B67), prints the +3 ROM's error message (table at 0x2705 in ROM 0, bit-7 terminated) and "Press any key ...", waits for a key, then reselects ROM 3
+6CBC	c	PRBIT7	sys	Prints the bit-7-terminated string at HL with RST 0x10
+6CC6	c	INCDE	buffer	DE+1 in text-bank space: from 0xFFFF it moves to the next bank of the table and DE becomes 0xC000
+6CD1	c	DECHL	buffer	HL-1 in text-bank space: below 0xC000 it moves to the previous bank (0xFFFF); carry set when there is none
+6CEC	c	INCHL	buffer	HL+1 in text-bank space, as INCDE
+6CF7	c	TXTMAP	buffer	HW: maps text address HL (0x0000-0xFFFF) to a paged address: bits 15-14 pick the bank (0x64C5, table 0x6D2D: banks 1, 3, 4, 6), HL becomes 0xC000 + the low 14 bits; pages the bank in with interrupts held off
+6D14	c	PAGEBANK	buffer	HW: writes the bank table entry for 0x64C5 to port 0x7FFD and BANKM 0x5B5C
+6D2D	b	BANKTAB	buffer	Port 0x7FFD values for the four text banks: 0x11 (bank 1), 0x13 (bank 3), 0x14 (bank 4), 0x16 (bank 6); bit 4 keeps ROM 3 (48 BASIC) selected
+6D32	c	TXTUNMAP	buffer	Turns the paged address HL back into a text address (bank 0x64C5 in bits 15-14) and sets 0x64C5 to 4
+6D48	c	NEXTBANK	buffer	Next text bank (0x64C5+1, wraps at 4) and pages it in
+6D55	c	PREVBANK	buffer	Previous text bank; carry clear when already at bank 0
+6D69	c	MOVEUP	buffer	Moves BC bytes of bank text from HL to DE, lowest byte first, through the bounce buffer 0x9500-0x95FF in 256-byte steps; then rebuilds the IM 2 table (0x68DA), which shares that buffer
+6DCB	c	MOVEDN	buffer	As MOVEUP, highest byte first, through 0x95FF downwards
+6E36	c	STATS	buffer	Recomputes TEXTCHARS 0x63B4, TEXTFREE 0x63B8 and the before- and after-gap sizes 0x63E1 and 0x63E3 from the gap pointers; with an empty after-gap part it recounts the lines back from the gap
+6ED6	c	RECOUNT	buffer	Recounts TEXTLINES and WORDS over the whole bank text with 0x6F3A, and sets TOPLINE and LINESBELOW
+6F3A	c	COUNTRANGE	buffer	ROM: counts lines (0x00 bytes, into IX) and words (into BC) in bank text from HL to DE. A word starts at a letter (A-Z, a-z), a digit (ROM 0x2D1B NUMERIC) or a byte 0xA0 and up, after any other byte
+6F83	c	FROMBANK	buffer	Copies BC bytes of bank text at text address HL to DE (normal memory)
+6F9F	c	TOBANK	buffer	Copies BC bytes from HL (normal memory) to bank text at text address DE; a byte 0xF1 clears bit 2 of 0x5C38
+6FCB	c	CLRHF	edit	Fills the header and footer lines 0xE600-0xE6FF with spaces
+6FEA	c	MENU_DMERGE	menu	Main menu D (print with data merge): 0x63F3 = 2, then PRINT 0x7271
+6FEE	c	MENU_PRINT	menu	Main menu P (print text file): 0x63F3 = 0, then PRINT 0x7271
+7004	c	MENU_RETURN	menu	Menu R: A = 1 (back to the text)
+7007	c	MENU_BASIC	menu	Menu B: A = 0 (into BASIC)
+7009	c	MENU_SPELL	menu	DOS: Menu K: "Please insert the Tas-Spell disc...", opens "A:tasspell.bin" (0x937A), reads it to 0x9C00 (bank 0), closes, JP 0x9C00; "Tas-spell not found" and retry or EDIT
+703C	c	FILE_SCREEN	file	Starts a file option: CLS, border 2, catalogue (0x6AD8); on a catalogue error, border 1 and the menu
+704B	c	MENU_RENAME	file	DOS: Menu N: old name (prompt 4) to 0x644F, new name (prompt 5) to 0x640F, DOS_RENAME (0x6AD2); then "Press EDIT to return to menu / ENTER to re-specify"
+7109	c	PROPTS_SHOW	print	Draws the print options screen: frame (0x7E40), the option list 0x8B97 with current values (0x7DF9), and the key hints ENTER for defaults, INV VID to start again, TRUE VID to print, EDIT to return to menu
+718E	c	PROPTS_EDIT	print	Asks each print option in turn: start line 0x63BE (default 1), finish line +1 0x63C2 (default last), copies 0x640C, line spacing 0x6402 (numbers via 0x7813); flag bits of 0x5C77 via 0x7E60: bit 0 continuous/single (single forces bit 1), bit 1 FF at page breaks, bit 2 header, bit 3 footer, bit 4 page numbers; if page numbers: bit 5 top/bottom, bit 6 middle/sides, start page 0x640A; left print margin 0x63F5; bit 7 FF after printing. ENTER keeps a value; TRUE VID, INV VID or EDIT leave with that key's code
+7271	c	PRINT	print	Print entry (menu P and D): returns if the text is empty (0x63B4); shows and edits the options (0x7109, 0x718E; 5 = INV VID starts again, 7 = EDIT quits); D goes to the merge file prompt 0x79A5; if the text's first byte is the file print character 0x64A0 ('$') prints a list of files (0x72A2); else prints the text, 0x7406
+72A2	c	PRINTLIST	print	Print list ('$' first line): only for text under 0x0900 bytes and under 256 lines (else returns); line count - 1 into 0x64A1 (number of names); copies the whole text to the merge buffer 0x9C00 (0x8310); saves the gap-buffer pointers on the stack; 0x63F3 = 3; then for each name 1..0x64A1: copy to 0xA300 (0x7880), show, open (0x69A0), load as the text (0x7A42), print all of it once (0x7406) with page numbers running on (0x63C4), single-sheet wait (0x7827); EDIT (bit 3 of 0x5C76) stops
+737C	c	PRINTLIST_END	print	End of the print list: restores the gap-buffer pointers and counters from the stack, copies the list text back from 0x9C00 into the text banks (LDIR, 0x6F9F), recounts (0x6E36)
+73CA	c	TEXT_GETBYTE	print	HW: reads the text byte at virtual address HL, stepping over the window gap (0x63AF -> 0x63B1+1); Z at the end of the text (0x64A5+1); pages the text bank (0x6CF7/0x6D32)
+73FB	c	PRN_NEWLINES	print	Sends A pairs of CR LF (0x7D00); none when A = 0
+7406	c	PRINT_TEXT	print	Prints the text from line 0x63BE to 0x63C2-1, 0x640C copies: finds the start line (0x7D0A), sends the initialisation sequence (control code 0xFE through 0x8100); per page: page number at top (0x8297, then 0x6406+1 newlines), header (0x7CBE), lines (0x7CF1) until 0x63F4 lines or a forced break (0x63E0); if bit 1 of 0x5C77 is clear there are no page breaks; page end: pad to the page length, footer (0x7CCB), page number at bottom (0x6409+1 newlines, 0x8297), CR LF, FF (0x7807), next page number 0x63C4, single-sheet wait (0x7827); at the end the same footer, FF if bit 7 of 0x5C77, next copy; flushes the output buffer (0x816D)
+7553	c	MENU	menu	ROM: Main menu: CLS, boxes drawn with the ROM's DRAW (0x7560), title, the 13 options, the counts (chars 0x63B4-0x63BC, lines 0x63BC, words 0x63BA, chars free 0x63B8) and the drive; then a key: SYMBOL SHIFT A/B/M changes the drive (0x8798), a letter picks an option (0x7755); with menu confirmation (0x5C76 bit 1) the option flashes until ENTER, DELETE picks again. Returns B = option index
+7755	c	MENU_MATCH	menu	Matches the key (upper case) with the last letter of each option text (P D S L M V E N R K C T B), highlights it and returns its index in B
+7807	c	PRN_FF	print	Sends form feed 0x0C through the control-code table (0x8108)
+7809	c	PRN_CODE	print	Sends the byte in A through the control-code table (0x8108), keeping BC, DE, HL
+7813	c	PROPT_NUMBER	print	Number prompt for one print option at position HL (0x7D36); TRUE VID, INV VID and EDIT drop the caller's return address; Z when nothing was typed
+7827	c	PRN_SHEETWAIT	print	Single-sheet pause: if bit 0 of 0x5C77 is set and output is not suppressed (0x84FA), flushes the buffer (0x816D) and waits for a key after 'replace paper - press any key when ready' (0x8945)
+7844	c	NUM_FROMTEXT	merge	Reads a decimal number from the text at virtual address DE (ROM 0x2D1B NUMERIC) into HL; DE after it
+7869	c	NUM_FROMBUF	merge	Reads a decimal number from plain memory at DE (ROM 0x2D1B NUMERIC) into HL
+7880	c	PRINTLIST_NAME	print	Copies name B of the print list (the B-th zero-ended line of the copy at 0x9C00, after the '$' line) to 0xA300, 0xFF-ended; HL = 0xA300
+789B	c	PRINT_NAMELINE	print	ROM: prints the 0xFF-ended string at HL and a CR (RST 0x10)
+78A8	c	MENU_SAVE	file	DOS: Menu S: name prompt (0x7919, mode 0), DOS_OPEN for writing (0x6A83), writes the text (0x7C13), closes
+790D	c	FILE_DONE	file	Border 1 and A = 2 (menu again)
+7913	b	NAME_KEYS	file	End keys of the name prompt: 0x04 TRUE VIDEO, 0xE2 SYMBOL SHIFT A, '*' SYMBOL SHIFT B, 0x07 EDIT, 0x0D ENTER (0x7914 leaves out TRUE VIDEO)
+7919	c	NAME_PROMPT	file	File name prompt: line input (0x6743) to 0x6410 with the end keys at 0x7913 (TRUE VIDEO = last name 0x6490, SYMBOL SHIFT A / B (*) = drive, EDIT = menu, ENTER); the length goes in 0x640F and 0xFF after the name
+79A5	c	MENU_LOAD	file	DOS: Menu L, M, V and the data merge file (0x63F3 picks the prompt): name, open (0x69A0); a file with another type than 4 or none is "Wrong file type"; view goes to 0x7F12, data merge to 0x8317; load clears the text (0x7DAB) and the header lines (0x6FCB); reads (0x7A97); keeps the name in 0x6490; recomputes the counts and, for a file with no header, counts lines and words (0x6ED6)
+7A42	c	FILE_OPENED	file	After a file is opened for load/merge/view/data merge/print list: type must be 4 (or the open's Z case) else 'Wrong file type'; dispatches on 0x63F3: 0xFF view (0x7F12), 1 merge (0x7A67), 2 data merge (0x8317), others load into a cleared text (0x7DAB)
+7A97	c	READ_TEXT	file	Reads a text file into the gap. With a Tasword header and its header/footer flag set: first two 128-character lines plus CR LF into 0xE600 and 0xE680 (merge skips them). With a header the text goes below the after-gap part at 0x63B1 + 1 - length ("File too big" if that meets 0x63AF) and the header's lines and words are added to the counts; without one it is read upward from 0x63AF and moved up with 0x6DCB
+7B59	c	READ_BYTES	file	Byte loop of 0x7A97: 0x1A ends; CR ends a line (stored as 0x00) and the byte after it (LF) is dropped; TAB becomes spaces to the next multiple of 8; 0xF0/0xF1 set 0x64A3/0x64A4; any other byte is stored as it is; "File too big" (0x7BCD) when the text area is full
+7BCD	c	TOO_BIG	file	"File too big", "Press any key ...", close
+7BE4	c	SET_HEADER	dos	HW: Writes the open file's PLUS3DOS header data through DOS_REF_HEAD with bank 7 paged: type A', length HL, param1 DE, param2 BC, then the extra byte A
+7C13	c	WRITE_TEXT	file	Writes the text file: header type 4, length 0x63B4 (text bytes including the line ends), param1 0x63BC (lines), param2 0x63BA (words), extra byte 1 when the header line 0xE600 or footer line 0xE680 is not blank; then those two lines as 128 characters + CR LF each; then the text before the gap (0x63F6-0x63AF) and after it (0x63B1+1 to 0x64A5), each 0x00 written as CR LF; then 0x1A
+7C92	c	WRITE_RANGE	file	Writes the bank text from HL to DE (virtual addresses), 0x00 as CR LF
+7CBE	c	PRN_HEADER	print	Prints the header line 0xE600 (0x7CD5), then 0x6407+1 newlines
+7CCB	c	PRN_FOOTER	print	Sends 0x6408+1 newlines, then the footer line 0xE680 (0x7CD5)
+7CD5	c	PRN_HFLINE	print	Prints a 128-byte header or footer line at HL: its length without trailing spaces (0x6716), left print margin (0x8288), each byte through 0x8100; nothing if blank
+7CF1	c	PRN_LINE_NEXT	print	Prints the line at 0x63C0 (0x81AC) and moves 0x63C0 to the next line (0x73CA)
+7D00	c	PRN_CRLF	print	Sends CR (0x0D) and LF (0x0A), each through the control-code table (0x7809)
+7D0A	c	PRN_FINDSTART	print	Sets 0x63C0 to the virtual address of line 0x63BE: counts 0x00 line ends from 0x63F6, stepping over the window gap (0x73CA); NC if the text ends first
+7D62	c	PRSTRAT	display	Prints a string; the CALL is followed by the PRINT AT position word and the string address
+7D72	c	PRSTR	display	ROM: prints the 0xFF-terminated string at HL with 0x7D7C
+7D7C	c	PRCHAR	display	ROM: prints A with RST 0x10 below 0xA0; from 0xA0 copies the 8x8 glyph at 0xD900 + (A-0x80)x8 into the ROM's character buffer (MEMBOT 0x5C84 used as the address) and advances the print position with ROM 0x0B03, 0x0A3D, 0x0ADC
+7DAB	c	CLEAR_TEXT	data	Empties the text: cursor to the left margin, 0x63F6 = 0x63AF = 0x63F8, 0x63B1 = 0x64A5, counts and line numbers 0, 0x00 before the text start and after the end, then 0x6E36
+7DF9	c	OPTION_LIST	menu	Prints an option list (0x8B97, 0x9F0B, 0xA14E, 0xA32C): each entry is text, 0xFF, kind (0 none; 1 flag: address, mask, letter if clear, letter if set; 2 number: address), until 0xFE; each value in brackets
+7E60	c	PROPT_TOGGLE	print	ROM: Y/N style option at row L: waits for one of the two letters in B/C (or ENTER keeps the value), prints it (RST 0x10) and sets or clears the bit mask A in (DE); TRUE VID, INV VID, EDIT return to the caller's caller
+7EB3	c	WAIT_ENTER	menu	Waits for ENTER; EDIT returns to the caller's caller
+7EC2	c	MENU_CUSTOM	custom	DOS: Menu C: asks for the Tasword disc, loads TC3.BIN (type 3) to 0x9800 (0x7ED0), CALL 0x9800
+7ED0	c	LOAD_TC3	custom	DOS: Opens "A:TC3.BIN" (0x8778), checks type 3, reads it to 0x9800 bank 0; "Disc in A is not a TASWORD program disc" if missing
+7F12	c	VIEW_FILE	file	Menu V: lists the file 64 characters a line in the text window's bottom line, scrolling it up (0xA409, 0xA406); TAB to 8, characters past 64 dropped; SPACE pauses, EDIT quits
+7FE7	c	CTL_PARSE	print	Parses a typed control sequence: comma-separated items, each a decimal 0-255, "text", ESC (27) or BS (8); at most 32 bytes; table must end below 0xEFCE; errors 1-6 from the table at 0x8D7D (too many codes, double comma, invalid symbol, improper string, numeric error, no room)
+80E3	c	CTL_LOOKUP	print	Looks up character A in the control-code table at 0xE700 (count byte, then records: character, length, bytes); carry and HL at the record when found
+8100	c	PRN_CHAR	print	Prints a text character: codes below 0x1F become a space; others go to 0x8108
+8108	c	PRN_XLATE	print	Sends a character through the control-code table: a defined character sends its sequence (length 0 sends nothing); others are sent as they are (0x813F)
+811D	c	PRN_OUTBYTE	print	Sends one byte to the printer, retrying while busy: stops when printing is abandoned (bit 3 of 0x5C76); without spooling (bit 3 of 0x5C38 clear) runs the keyboard interrupt body 0x9602 itself; EDIT abandons; 0x882C
+813F	c	PRN_BUFFER	print	Puts a byte in the 500-byte output buffer 0xA1FA (count 0x8195), flushing it first when full (0x816D); nothing while merge output is suppressed (0x84FA)
+816D	c	PRN_FLUSH	print	Sends the output buffer 0xA1FA, 0x8195 bytes, through 0x811D; empties it
+8195	b	PRN_BUFCOUNT	print	Number of bytes in the output buffer 0xA1FA
+8197	c	PRINT_NUM	print	ROM: prints HL as a decimal number without leading spaces (0x66CD into 0x63ED, RST 0x10)
+81AC	c	PRN_LINE	print	Prints one text line from virtual address DE: an empty line only gives the line spacing; else the left print margin (0x8288), then each byte: 0x1F (page break) sets 0x63E0 and prints a space; in data merge (0x63F3 = 2) the merge character 0x640E starts a code: &"prompt" (0x8469), &number (0x84FC), && condition (0x853B), &letter field (0x844C: field lines after the first start a new printer line indented to the same column); others via 0x8100; ends with the line spacing (0x826C). With tasprint loaded (bit 0 of 0x5C38) also looks for 0xF5 in the line and sets bit 7 of 0x5C0B
+826C	c	PRN_LINE_END	print	End of a printed line: 0x6402 (line spacing) CR LF pairs; with bit 7 of 0x5C0B toggles bit 1 of 0x5C38; flushes the output buffer
+8288	c	PRN_LMARGIN	print	Sends 0x63F5 spaces (left print margin); 0x828C sends L spaces
+8297	c	PRN_PAGENUM	print	Prints the page number 0x63C4 after the left print margin: middle (bit 6 of 0x5C77 clear) as '- n -' centred between the margins 0x6397 and 0x6398; sides: even pages at the left margin, odd pages ending at the right margin
+82FC	c	PRN_DIGITS	print	Sends B characters from HL, leaving out spaces
+8306	c	PRN_SPACES	print	Sends A spaces
+8310	c	MERGE_BUF	merge	Returns the record buffer: HL = 0x9C00, DE = 0x9FE7 (its end)
+8317	c	MERGE_START	merge	Data merge after the merge file is opened: clears the 25 counter words at 0x9FE8, fills the six 80-byte answer slots 0xA01A-0xA1F9 with 0xFF; asks All or Selected (keys in 0x64F8, 'A'/'S'; bit 0 of 0x6403 = all)
+8371	c	MERGE_RECORD	merge	Reads one record from the merge file (0x69FA) into 0x9C00: a CR LF or '|' ends a field line (stored as 0x00), a blank line or end of file ends the record (end of file sets bit 7 of 0x6403), 0xFF after; a record over 999 bytes gives 'the data merge file is not readable'. Selected mode shows the record (up to 18 lines) and asks Print or Skip (keys 0x64DF 'S'/'P'); prints the text for it (0x7406); single-sheet wait; next record until the last; closes the file (0x6A79)
+844C	c	MERGE_FIELD	merge	Finds field letter A in the record: the merge character 0x640E then the letter; HL after them; carry if absent
+8469	c	MERGE_PROMPT	merge	&"prompt": shows the prompt text up to the closing quote, the answer given for the same prompt in the last record (one of six 80-byte slots at 0xA01A, counter 0x84F8), takes a line of up to 0x4F characters (0x6743, into 0x640F), keeps it in the slot and prints it; EDIT abandons printing
+84F8	b	MERGE_VARS	merge	0x84F8 prompt number in this record; 0x84F9 &number counter number in this record; 0x84FA 1 = output suppressed by a false && condition; 0x84FB comparison of the condition ('=', '<', '>', 1 = '<>')
+84FC	c	MERGE_NUMBER	merge	&number: the n-th &number of the record prints its number plus a count kept at 0x9FE8+2n, which goes up by one each time (records numbered from the given value)
+853B	c	MERGE_IF	merge	&&: '&&' followed by a space or line end ends the condition (output on); '&&' + field letter: output off if the field is absent; with '=', '<', '>' or '<>' and a value after it, compares the field with the value, as numbers when both are numeric (0x85E6) else as text (0x8624); output on (0x84FA = 0) when true, off when false
+85B3	c	MERGE_IF_OP	merge	Reads the comparison of an && condition into 0x84FB: '=', '>', '<' or '<>' (stored as 1); carry if none
+85E6	c	MERGE_IF_NUM	merge	Numeric comparison of an && condition (0x7844, 0x7869) by 0x84FB; carry when false
+8624	c	MERGE_IF_STR	merge	Text comparison of the field at HL with the text at DE, byte by byte; B = '=', '<' or '>' as the result
+8654	c	TEXT_PEEK	print	HW: reads the text byte at virtual address DE (pages the bank, 0x6CF7/0x6D32)
+865E	c	MENU_SAVETW	file	DOS: Menu T: checks the Tasword disc (0x7ED0, which loads TC3 at 0x9800), empties the spool, 0x66A6, then writes TC1.BIN, TC2.BIN, TASTABLE.BIN and TC3.BIN from their memory (descriptors in 0x873D) and the BASIC program as RUN (length E_LINE-PROG, vars offset, autostart 11)
+873D	b	TW_FILES	file	File table of save Tasword: name (0xFF-ended), then type, length, load address: A:TC1.BIN 0x2C00 at 0xA400, A:TC2.BIN 0x352C at 0x62D4, A:TASTABLE.BIN 0x3000 at 0xD000, A:TC3.BIN 0x0C00 at 0x9800, A:RUN (program)
+8798	c	DRIVE_KEY	file	DOS: SYMBOL SHIFT A, B (*) or M (.) picks drive A, B or M: DOS_SET_DRIVE and 0x63F2
+87CB	c	MENU_ERASE	file	DOS: Menu E: name prompt (mode 2), DOS_DELETE (0x6A97)
+882C	c	PRN_SEND	print	HW: sends byte A: with spooling on (bit 3 of 0x5C38) puts it in the spool ring in bank 7 at 0x9795 (port 0x7FFD), NC when the ring is full; with tasprint loaded (bit 0 of 0x5C38) pages bank 6 and calls 0xC000 with the byte in E; else 0x8890
+8890	c	PRN_PORT	print	HW: printer output of byte A, NC when busy. Parallel: up to 10 polls of BUSY (bit 0 of port 0x0FFD), data to 0x0FFD, strobe pulse on bit 4 of port 0x1FFD (set then clear, other bits from BANK678 0x5B67). Serial (bit 2 of 0x5C76): AY register 14 via 0xFFFD/0xBFFD, waits for CTS (bit 6 clear), then a start bit, 8 data bits and 0x64D4 stop bits on bit 3, each bit timed by a delay loop of 0x64D2-2
+8945	t	MSG_PAPER	print	'replace paper - press any key when ready'
+8B97	b	PROPTS_LIST	print	Print option list for 0x7DF9: each entry is a prompt (0xFF-ended), then 0 (no value), 2 + variable address (number), or 1 + variable address + bit mask + the two letters for clear/set; 0xFE ends it
+9602	c	IM2INT	key	HW: IM 2 interrupt handler (reached through JP 0x9602 at 0x9797). Re-entry guard 0x9792 bit 0. Saves all registers, FRAMES 0x5C78 +1; scans the keyboard with the +3 ROM 3 routine 0x386E (KEYBOARD 0x02BF, then the disc motor time-out) either through RST 0x28 when ROM 0/1 is paged or with a CALL; on ROM 2 (DOS) paged it skips the scan. A new key goes into the queue 0x979A (EXTEND 0x0E toggles MODE bit 0, GRAPH 0x0F toggles MODE bit 1, CAPS LOCK 0x06 or 0x1A toggles FLAGS2 bit 3, all three still queued); the oldest queued key is put back into LAST_K. SYMBOL SHIFT with BREAK empties the print spool. Then sends up to 5 spooled bytes from bank 7 (0x9793 read, 0x9795 write, ring 0xC000-0xDAFF) to the printer through 0x8890, stopping when it is busy
+9717	c	SPOOLER	print	HW: background print spooler, in the interrupt: up to 5 bytes per interrupt from the ring in bank 7 0xC000-0xDAFF (read 0x9793, write 0x9795, port 0x7FFD) to 0x8890; stops for this interrupt when the printer is busy
+9792	b	-	key	Bit 0: the interrupt handler is running
+9793	b	SPOOLRD	print	Print spool read pointer in bank 7 (0xC000-0xDAFF)
+9795	b	SPOOLWR	print	Print spool write pointer in bank 7
+9797	c	IM2VEC	key	JP 0x9602: every IM 2 vector (0x9797) lands here
+979A	b	KEYQ	key	Key queue (up to 32 codes, 0x979A-0x97B9); 0x97BA holds the next free address
+97C0	t	STATUSBUF	display	Status line text, 64 characters, copied from 0xCCF0 by 0xB36A: line at 0x97C5, column at 0x97CC, R/J at 0x97D5, W/W at 0x97DD, Insert at 0x97E8, Pg/Bk at 0x97F2
+9800	b	WINDOW	display	Edit window: 24 rows of 128 bytes (0x9800 + row x 128). Text rows start at WINTOP 0x64C1; row 22 (0xA300) is the ruler, row 23 (0xA380) the status line. Help rows hold 64 characters in the first half of the row. The same memory is the 512-byte file buffer 0x9800-0x99FF while a file is read or written, and TC3 (customise) is loaded over it
+980F	c	CUST_LAYOUT	custom	Customise L: the page layout list (0x9F0B): 0x6406, 0x6407, 0x63F4, 0x6408, 0x6409
+9844	c	CUST_LAYOUT_2	print	Customise L: page layout numbers: 0x6406 top page no. to header, 0x6407 header to text, 0x63F4 text lines on page, 0x6408 text to footer, 0x6409 footer to bottom page no. (each via 0x9C33)
+986E	c	CUST_INIT	custom	Customise I: printer initialisation sequence, kept as translation 0xFE (0x9B66)
+9887	c	CUST_TRANS	custom	Customise T: character translations: a character, or SYMBOL SHIFT Q / W / E for line feed (0x0A), carriage return (0x0D), form feed (0x0C), then its code sequence (0x9B66)
+98FE	c	CUST_PROGRAM	custom	Customise P: the change program list (0xA14E) and the values' checks (0x9953)
+9A71	c	CUST_PRINTER	custom	Customise C: serial or parallel (0x5C76 bit 2), stop bits 0x64D4 and the baud rate 0x64D1/0x64D2 for serial
+9B0E	b	BAUD_TABLE	custom	Baud rate constants for 50, 75, 300, 600, 1200, 2400, 4800, 9600
+9B38	c	CUST_PRINTER_2	print	Customise C: parallel or serial (bit 2 of 0x5C76, keys 'P'/'S' at 0x64D7); stop bits 0x64D4 when serial
+9B66	c	EDIT_SEQ	custom	Enters the code sequence for translation character A (0x9DB7 parses numbers, commas and quoted text) and stores it in the translation table at 0xE700 (count byte, then character, length, codes)
+9C33	c	CUST_NUMBER	custom	Asks for one number of an option list (0x6325) into (DE); INV VIDEO, TRUE VIDEO and EDIT leave the list
+9C54	c	CUST_MENU	custom	ROM: Draws the customise menu (boxes with the ROM's DRAW) and returns the option key
+9DB7	c	PARSE_SEQ	custom	Parses a typed code sequence into bytes: numbers, quoted text, commas; errors "Too many codes entered (Max=32)", "Double comma detected", "Invalid symbol", "Improper string expression", "Error in numeric value"
+9E36	b	CUST_KEYS	custom	Customise key table: key, routine (L 0x980F, I 0x986E, T 0x9887, P 0x98FE, C 0x9A71)
+A400	c	TC1_START	edit	TC1 entry: start-up of the editor (0xA466)
+A403	c	TC1_RETURN	edit	TC1 entry: back to the text from the main menu (0xA45A)
+A40C	c	GLYPH8	display	ROM: address of the 8x8 glyph for the cursor character 0x638F: ROM 3 font 0x3C00 + code x 8 below 0x80, 0xD500 + code x 8 from 0x80 (the TASTABLE glyphs 0xD900-0xDCFF)
+A423	c	CURADDR	display	Screen address (in DE) of the cursor cell: row 0x6389 + 0x64C3, column 0x6388 less the pan; halved in 64-column mode
+A45A	c	EDRETURN	edit	Back from the main menu: status template, help area, fill the window, main loop
+A466	c	EDSTART	edit	Editor start: 0xB2DD (load tasprint.bin and TC4.BIN, set up), IM 2, help area when 0x64C3 is set, fill the window, main loop 0xC851
+A479	c	HELPGET	help	EXT 3: with help unlocked (bit 0 of 0x5C76), copies the six help rows shown into the first six window rows, so they can be edited
+A48E	c	HELPADDR	help	HL = 0xDD00 + HELPOFS x 64, the first help row shown
+A49E	c	HELPPUT	help	EXT 4: with help unlocked and the help area on, copies the first six window rows back into the help text
+A4BF	c	EXTOFF	display	Clears MODE bit 0 (extend mode off), then as EXTFLASH
+A4C3	c	EXTFLASH	display	HW: EXTEND key: sets bit 7 (FLASH) of the 32 attributes of screen row 23 (0x5AE0-0x5AFF) while MODE bit 0 (extend mode) is set, else clears it: the status line flashes in extend mode
+A4E4	c	DRAW32	display	Draws the whole screen in 32-column mode: help rows in 64-column form (0xA84F), the text rows and the ruler from the window with 0xA568 (columns PAN32 to PAN32+31), the status row in 64-column form
+A568	c	ROW32	display	HW: draws window characters at HL to the screen at DE, 8x8 each: ROM 3 font 0x3C00 for 0x20-0x7F, 0xD800 + code x 8 for 0x00-0x1F, 0xD500 + code x 8 for 0x80-0xFF. Self-modified: screen third (0xA58A), stop column (0xA5AD), stop address (0xA5B4)
+A5BE	c	PANFIT32	display	New PAN32 so that the cursor column is in view: unchanged when it is, else the cursor column, or cursor column - 31
+A5D2	c	WINSIZE	display	EXT SYM C: toggles bit 3 of 0x5C0C (set: 64-column display, clear: 32-column), REPPER 2
+A5DF	c	PUSHTOP	buffer	PUSHROW for the first text row (WINTOP)
+A5E2	c	PUSHROW	buffer	Moves the window row at HL into the before-gap text: adds its words to WORDS, copies its LINELEN bytes to GAPLO, writes 0x00, GAPLO +1 past it, TOPLINE +1
+A610	c	PULLBOTTOM	buffer	PULLROW for the last window row, 21 (0xA280)
+A613	c	PULLROW	buffer	Fills the window row at HL with spaces and, when LINESBELOW is not 0, moves the next after-gap line (up to 128 characters) into it; GAPHI moves past it, LINESBELOW -1, its words come off WORDS
+A66F	c	PUSHBOTTOM	buffer	PUSHROWDN for the last window row (0xA280)
+A672	c	PUSHROWDN	buffer	Moves the window row at HL into the after-gap text below GAPHI (GAPHI moves down past it, 0x00 after it); a byte 0xF0 sets bit 2 of 0x5C38; LINESBELOW +1; a blank row with no text below is dropped
+A6C4	c	PULLTOP	buffer	PULLROWUP for the first text row (WINTOP)
+A6C7	c	PULLROWUP	buffer	TOPLINE -1, fills the window row at HL with spaces and moves the last before-gap line into it (GAPLO moves back past it); its words come off WORDS
+A70D	c	LINEWORDS	buffer	ROM: counts the words in the 128-byte line at HL, into BC (same rule as 0x6F3A, ROM 0x2D1B NUMERIC)
+A753	c	FILLWIN	buffer	Fills the window from the bank text, with the gap at the cursor line: blanks the window (0xACA3), pulls after-gap lines into the cursor row and the rows below (0xA613), then before-gap lines into the rows above, bottom up (0xA6C7). The cursor row is first limited to TOPLINE near the text start
+A7A4	c	FLUSHWIN	buffer	Pushes every window row back into the bank text: the cursor row and those below into the after-gap text from the bottom up (0xA672), the rows above into the before-gap text (0xA5E2). The gap then sits at the cursor line. Used before the main menu, the help page, find and block work
+A7DF	c	-	display	HW: copies 8 bytes from HL to the screen cell at DE (one byte per pixel line)
+A7E8	c	-	display	HW: copies the 8 bytes of the screen cell at DE to HL
+A7F1	c	PANFIT64	display	New PAN64 so that the cursor column is in view: unchanged when it is, else the cursor column, or cursor column - 63
+A805	c	REDRAW	display	Builds the status line and ruler (0xA9F2), then draws the whole screen in the current mode
+A84F	c	ROW64	display	HW: draws pairs of window characters as one screen byte each, with the 4x8 font at 0xD000 (code x 8; each glyph byte holds its 4 dots in the low half): first character's byte shifted left 4 plus the second's. Self-modified: screen third (0xA872), stop column (0xA8C5)
+A8F5	c	PGBRKDRAW	display	HW: with the page-break display on, draws a dotted pixel line (0xAA) under every window row whose document line is a multiple of PAGELEN 0x63F4
+A934	c	PGBRKTOG	display	EXT SYM B: toggles the page-break display (0x63AE bit 0)
+A946	c	HELPBACK	help	TRUE VIDEO: help area six rows back (HELPOFS -6)
+A955	c	HELPFWD	help	INV VIDEO: help area six rows on, up to row 30
+A965	c	HELPFILL	help	Copies six help rows of 64 characters from 0xA48E to the first window rows
+A96D	c	COPYROWS	help	Copies A rows of 64 bytes from HL to DE, stepping DE by 128 (window rows)
+A97B	c	HELPOFF	help	Help area off: WINTOP 0x9800, HELPROWS 0, WINROWS 22, and seven more text rows pulled in below
+A99C	c	HELPON	help	Help area on: the bottom seven text rows go back to the after-gap text (when the text fits), WINTOP 0x9B80, HELPROWS 7, WINROWS 15, help rows and the bar row 0xCDD5 copied in
+A9F2	c	STATUSLINE	display	Builds the status line at 0x97C0 (line number, column, R/J from 0x5C0C bit 4, W/W from 0x5C0B bit 2, Insert from 0x5C0C bit 5 or "aut" from 0x6583 bit 0, Pg/Bk from 0x63AE) and the ruler in row 22 (0xA300): 0x5F outside the margins, 0x02 at the margins and tab stops, 0x01 between; a prompt from 0x63B3, "GRAPH" when MODE bit 1 is set. Copies the status line into row 23 at the current pan; with CAPS LOCK on, letters are made capitals (0xBC00)
+AB60	c	K_TAB	edit	SS+D (0xCD): cursor right to the next tab stop (0xAB73) or the right margin; at the line end runs end of text 0xACB8
+AB73	c	TAB_AT	edit	Carry when the cursor column is not a tab stop in 0x6399 (Z at the left margin or a stop)
+AB89	c	K_TABSET	edit	EXT + (EXT SS+K, 0xAA): puts the cursor column into the first free (0xFF) slot of the tab table 0x6399
+AB9F	c	K_TABCLR	edit	EXT - (EXT SS+J, 0xAE): frees the tab slot holding the cursor column
+ABB5	c	K_TABNONE	edit	EXT ^ (EXT SS+H, 0xD8): clears every tab stop (all slots 0xFF)
+ABC1	c	K_TABRESET	edit	EXT = (EXT SS+L, 0xAB): copies the default tabs 0x64A7 (20 bytes) to 0x6399
+ABCD	c	K_WORDL	edit	EXT T (0xA5): cursor left to the start of the previous word (0xA93C steps left inside the margins)
+ABEF	c	K_RMARGIN	format	EXT ) (EXT SS+9, 0xCF): right margin = cursor column + 1, if right of the left margin; recomputes the width 0x64C6
+AC02	c	K_LMARGIN	format	EXT ( (EXT SS+8, 0xA9): left margin = cursor column, if left of the right margin
+AC13	c	SET_WIDTH	format	0x64C6 = right margin - left margin
+AC32	c	PARA_START	edit	Moves the cursor up to the first line of its paragraph (paragraphs are separated by blank lines, 0xC7A8)
+AC4C	c	K_LINESTART	edit	EXT left (EXT CS+5, 0x1D): cursor to the left margin
+AC53	c	IN_MARGINS	edit	Carry when the cursor column is at or right of the right margin; else A = column - left margin
+AC64	c	K_GETFOOT	edit	EXT 5 (0x15): inserts a line at the cursor and copies the footer line 0xE680 into it
+AC69	c	K_GETHEAD	edit	EXT 6 (0x16): inserts a line at the cursor and copies the header line 0xE600 into it
+AC87	c	K_PUTFOOT	edit	EXT 8 (0x02): copies the cursor line (128 bytes) to the footer line 0xE680 and deletes it from the text
+AC8C	c	K_PUTHEAD	edit	EXT 7 (0x17): copies the cursor line to the header line 0xE600 and deletes it from the text
+ACA3	c	BLANKWIN	buffer	Fills the WINROWS text rows from WINTOP with spaces
+ACB8	c	K_TEXTEND	edit	EXT down (EXT CS+6, 0x1E): moves all text after the gap to before it (block move 0x6316), rebuilds the window so its last row is the last line, cursor to the end of the last text line
+AD40	c	K_CLEAR	edit	EXT X (0xB9): "CLEAR TEXT FILE / Are you sure?" prompt (0xCD6A-0xCDB2); Y clears the text (0x6331 = 0x7DAB) and the window
+AD76	c	WIN_PUT	edit	Copies BC bytes from HL to the window at 0x9800+DE (used to put banner messages in row 23)
+AD80	c	K_WRAP	format	EXT SS+W (0xB6): toggles bit 2 of 0x5C0B (set = word wrap off)
+AD88	c	K_FASTUP	edit	EXT G (0xBD): window moves up one window height (flush 0xA7A4, rebuild 0xA753); TOP OF FILE at line 0
+ADAE	c	K_FASTDN	edit	EXT F (0xBC): window moves down one window height
+ADCA	c	REDRAW_ALL	edit	Sets bit 7 of 0x5C0B: the main loop redraws the status line
+ADCF	c	ASK_KEY	edit	Waits for a key (0x634F) upper-cased (0xBC00) until it is B or C, EDIT (0x07) or ENTER (carry)
+ADE4	c	ASK_TEXT	edit	Prompts for a string with the line editor 0x62E3 (0x6743), showing the current value; returns its length in B
+ADFF	c	K_FIND	find	EXT R (0xBA): FIND / FIND AND REPLACE: asks the search string (0x64FD, up to the line width or 63), Ignore case? Y/N, word or part W/P, the replacement (0x653D, ENTER = find only), Selective or All S/A, then runs 0xAF05
+AF05	c	FIND_RUN	find	Flushes the window, finds the next match (0xAF91) and shows its line at window row (0x64C0)-7; for replace: All replaces without asking, Selective asks REPLACE? (Y/N) EDIT to quit (0x63B3=2); Y replaces (0xB17B), N finds on; at the end reformats the last changed paragraph (0xB12C)
+AF79	c	K_FINDNEXT	find	EXT N (0xA6): finds the next match of the last search string from the cursor (0xAF91)
+AF91	c	FIND_NEXT	find	Search loop over the text after the gap, line by line: scans for the first character, compares the rest (case: a text letter may be the pattern + 0x20 when bit 0 of 0x5C0C is set), only matches that fit between the margins, word mode needs space/0/punctuation (0xB7B1) either side; on a hit moves the gap to the match line (0x6316) and sets the cursor column; carry = not found
+B12C	c	FIND_REFORM	find	After replacing: moves the gap back to the saved paragraph start (0x657F/0x6581, block move 0x6319) and rejustifies the paragraph (0xC428)
+B17B	c	FIND_REPL	find	Replaces the match: checks room (FILE FULL at 0xB2D7), splits the line at the match into the text before it, the replacement on a line of its own (after left-margin spaces) and the rest, carrying trailing punctuation; flags the paragraph for reformatting (bit 1 of 0x5C0C)
+B37C	c	K_CHKWORD	edit	EXT W (0xB3): when TC4 is loaded (bit 6 of 0x5C38), goes to the start of the word at the cursor and calls Tas-Spell's TC4 at 0xF000 with HL = the word; shows WORD FOUND (0xCCBE) or WORD NOT FOUND (0xCCD7)
+B39D	c	K_GOTOPAGE	edit	EXT P (0xAD): "Type in page number" (0xCFB4); line = (page-1) * (0x63F4) + 1, then as goto line
+B3CD	c	K_GOTOLINE	edit	EXT L (0xC0): "Type in line number" (0xCF9D); lines 1-8 go to the top of the text; else flushes the window and copies the text between the gap halves byte by byte, counting 0x00 line ends, until the line is the first after the gap; window rebuilt with it in the middle row; NO LINE FOUND (0xCBF5) past the end
+B42C	c	GOTO_BACK	edit	HW: goto line backwards: copies bytes from the before-gap half to the after-gap half, switching banks itself with OUT (0x7FFD) for source and destination on every byte
+B4F1	c	GOTO_FWD	edit	HW: goto line forwards: the same copy from after the gap to before it, OUT (0x7FFD) per byte
+B58C	c	K_LOWER	edit	EXT SS+M (0xDD): the character at the cursor to lower case (A-Z only), cursor right
+B59B	c	K_UPPER	edit	EXT SS+N (0xDE): the character at the cursor to upper case (0xBC00), cursor right
+B5AB	c	K_AUTOINS	format	EXT SS+O (0xDF): toggles auto insert (bit 0 of 0x6583) and turns insert (bit 5 of 0x5C0C) off
+B5B9	c	LAST_CHAR	edit	Reads the character at the right margin - 1 of the cursor line (Z = space)
+B5CC	c	TYPE_CHAR	edit	A printable key: without auto insert, overtypes (0xB733); with auto insert, inserts the character at the cursor, shifting the line right, and carries an overflowing word into the following lines (0xC53C, 0xC428)
+B71E	c	FIND_FF	edit	Column of the 0xFF sentinel in the cursor line (carry if found); used by the auto insert path
+B733	c	OVERTYPE	edit	Writes the character at the cursor (clearing a block marker it overwrites, 0xC39F), handles a pending wrap (0xB7C6), redraws the line, cursor right; at the right margin runs the word wrap 0xB75E; at column 128 moves to the next line
+B758	c	NEXT_LINE	edit	Cursor to the left margin of the next line (0xCB7D)
+B75E	c	WRAP_ARM	format	Cursor reached the right margin: if word wrap is on (bit 2 of 0x5C0B clear) sets the wrap pending bit 3 of 0x5C0B, cursor shape 0x8F, state 0x6392 from the last character (space 0, punctuation 3, other 1); moves to the next line; in insert mode (bit 5 of 0x5C0C) inserts a new line there first
+B795	c	K_ENTER	edit	ENTER (0x0D): auto insert: new line inserted below; insert mode: inserts a line; else cursor to the left margin of the next line
+B7B1	c	IS_PUNCT	format	Z if A is one of : - ; ? . , ! (word-wrap and find word boundaries)
+B7C6	c	WRAP_DO	format	The key after a pending wrap: a space ends it (state 3 allows one more space); any other character pulls the partial word from the end of the previous line down to the cursor line (0xC100) when state is 1, right-justifies the previous line (0xBFF8), then types the character
+B811	c	WRAP_END	format	Ends a pending wrap: cursor shape back to (0x63FC), clears bit 3 of 0x5C0B
+B81C	c	ROOM	edit	NC if the gap (0x63B1-0x63AF) can take the whole window back: at least 0xB17 bytes, or the sum of the window lines' lengths + 1 each
+B862	c	NEED_ROOM	edit	Runs ROOM and shows FILE FULL (0xCC02) when there is not; every editing command calls it first
+BC00	c	UPCASE	edit	ROM: makes A a capital when ROM 0x2C94 ALPHA says it is a letter
+BC07	c	K_PAGESTART	edit	EXT Q (0xB2): cursor up to the first line of its page ((line) mod (0x63F4))
+BC20	c	K_DELPARA	edit	EXT E (0xB4): DELETE PARAGRAPH: CONFIRM? (Y/N) (0x63B3=3); Y deletes the lines from the paragraph start to the blank line after it, that blank line too
+BC64	c	K_NEXTPAGE	edit	EXT A (0xE3): cursor down to the first line of the next page
+BC76	c	PAGE_POS	edit	A = cursor document line mod page length (0x63F4); cursor to the left margin
+BC90	c	K_MARKEND	block	EXT V (0xE1): inserts a line below the cursor holding the block end marker 0xF1 in column 0 (one only, 0x64A4)
+BCA0	c	K_MARKSTART	block	EXT B (0xC4): inserts a line at the cursor holding the block start marker 0xF0 in column 0 (one only, 0x64A3)
+BCC5	c	BLK_FIND	block	Finds both markers in the text after the gap (bit 2 of 0x5C38 set) or before it; bank addresses to 0x63E5/0x63E7; carry if either is missing
+BD05	c	BANK_CPIR	edit	Searches BC bytes of bank text from HL for byte A across 16K bank boundaries (CPIR per bank)
+BD42	c	K_SAVEBLK	block	EXT S (0xE5): asks a filename (0xCF63) and saves the lines between the markers as a type-4 text file: header with its line and word counts (0x633D), text (0x633A), 0x1A, close
+BDC3	c	K_DELBLK	block	EXT D (0xE4): DELETE BLOCK - CONFIRM? (Y/N) (0x63B3=4); Y removes the block and its markers (0xBDFE)
+BDFE	c	BLK_REMOVE	block	Removes the marked lines from the gap buffer (block move over them) and clears both marker flags; adjusts word and line counts
+BE5C	c	BLK_COUNT	block	Counts lines (DE) and words (BC) between the markers (0x6313 = 0x6F3A)
+BE7D	c	K_COPYKEEP	block	EXT O (0xBE): copy the block above the cursor line and keep the markers on the original
+BE81	c	K_COPY	block	EXT C (0xE0): copy the block above the cursor line; the original's marker lines are removed
+BE85	c	K_MOVE	block	EXT M (0xA7): move the block to above the cursor line: copies it into the text after the gap (0x6319), then removes the original (0xBDF8)
+BF45	c	BLK_VIASCREEN	block	HW: move with too little free room: blocks up to 0x1800 bytes go through the screen bitmap 0x4000-0x57FF (attributes 0x5800-0x5AFF set to 0 first), are removed, then copied back after the gap; bigger, or a copy, shows BLOCK TOO BIG (0xCBFA)
+BFD5	c	K_UNDELETE	edit	EXT Z (0xB8): if 0x640F is 0xFF, inserts a line at the cursor and copies the deleted line 0x6410 into it
+BFF8	c	JUSTIFY_PREV	format	Right-justifies the line above the cursor (0xC313) when right justify is on (bit 4 of 0x5C0C clear)
+C014	c	CUR_ADDR	edit	HL = window address of the cursor: (0x64C1) + row*128 + column; A = the character, Z if a space
+C02F	c	HOME	edit	Cursor to the left margin of row 0, top line 0
+C03F	c	K_INSERT	format	EXT SS+I (0xBF): toggles insert mode, bit 5 of 0x5C0C
+C047	c	K_WORDR	edit	EXT Y (0xC1): cursor right past the rest of the word and the spaces after it
+C078	c	K_MENU	edit	SS+A (0xE2, tested in the main loop 0xC879): cursor off, flushes the window, recounts (0x6310) and returns to the main menu
+C087	c	HELPPAGE	help	EDIT: all text back into the banks, then 24 rows of 64 help characters from 0xDD00 (first page) or 0xE000 (second page) over the window, the line 0xCF4B in row 23, drawn in 64 columns; EDIT switches pages, ENTER goes back to the text
+C100	c	WRAP_WORD	format	Moves the partial word at the end of the line above (back to its last space) down to the left margin of the cursor line, spaces where it was; cursor after it
+C13F	c	K_RIGHT_TXT	format	SS+E (0xC8): moves the text from the cursor to the right margin one place right when the last column is a space, a space at the cursor
+C171	c	DRAW_CURLINE	edit	Redraws the cursor's line on screen (0xBAD4, row + help rows 0x64C3)
+C17F	c	K_LEFT_TXT	format	SS+Q (0xC7): moves the text from the left margin to the cursor one place left when the left margin column is a space
+C1A5	c	K_CENTRE	format	SS+W (0xC9): centres the text of the cursor line between the margins (odd spare space goes to the left), then cursor to the next line
+C20E	c	K_DELLEFT	edit	DELETE (CS+0, 0x0C): cursor left (to the previous line end at column 0), then deletes under it
+C216	c	K_DELUNDER	edit	SS+Y (0xC6): deletes the character under the cursor: the rest of the line up to the right margin (or column 127 past it) moves left, space at the end
+C225	c	NO_FULLDRAW	edit	Clears bit 6 of 0x5C0B (full window redraw request); CAPS LOCK (0x06) runs only this, the interrupt toggles caps
+C269	c	COMPRESS	format	Copies the line between the margins to 0x6587 with each run of spaces cut to one (two after a full stop when 0x64C7 = 2); unless bit 7 of 0x5C0C, leading spaces become 0xFE first so they survive; C = length, 0x6394 = spare spaces
+C2D2	c	UNJUSTIFY	format	Compresses the cursor line (0xC269) and writes it back left-aligned
+C2EA	c	PUT_LINE	format	Writes C bytes of the work line to the window line, then pads the margin width with spaces; 0xFE bytes go back to spaces (0xC308)
+C313	c	K_REJLINE	format	EXT K (0xB1): right-justifies the cursor line: compresses it, then spreads the spare spaces over the word gaps, the remainder to some of the gaps (0xC330)
+C330	c	SPREAD	format	Justify core: counts word gaps, gives each gap (spare / gaps) extra spaces and the remainder to a run of gaps from the middle out; 0xFE are written as spaces
+C39F	c	MARK_GONE	block	If A is 0xF0 or 0xF1, clears the marker flag 0x64A3 or 0x64A4
+C3B0	c	K_DELLINE	edit	EXT DELETE (EXT CS+0, 0x18): keeps the line in 0x6410 (0x640F=0xFF) for undelete, deletes it from the window (0xC3E9), redraws the rows below
+C3D0	c	DRAW_BELOW	edit	Redraws the window rows from the cursor row to the bottom
+C3E9	c	DEL_WINLINE	edit	Deletes the cursor's window row: rows below move up (LDIR to 0xA280) and the next line after the gap is pulled into the bottom row (0xA610)
+C416	c	K_REJPARA	format	EXT J (0xB0): rejustifies the paragraph from the cursor line (0xC428)
+C423	c	FULLDRAW	edit	Sets bit 6 of 0x5C0B: the main loop redraws the whole window
+C428	c	REJUST_PARA	format	Reflows a paragraph down to its blank line: each line is compressed, words from the start of the next line are pulled up while they fit the width, emptied lines are deleted, then the line is justified (0xC781) or left as is; the last line is not justified (0xC79B)
+C4C5	c	INS_WINLINE	edit	Makes a blank row at the cursor: checks room (FILE FULL), pushes the bottom row out after the gap (0xA66F), moves the rows down (LDDR)
+C510	c	K_INSLINE	edit	SS+I (0xAC): inserts a blank line at the cursor
+C51A	c	INS_BLANK	edit	Inserts a blank line at the cursor (0xC4C5) and puts the cursor at the left margin
+C532	c	K_SPLIT	edit	SS+U (0xC5): splits the line at the cursor (0xC53C)
+C53C	c	SPLIT	edit	Inserts a line below and moves the text from the cursor to the right margin onto it at the left margin (leading spaces dropped)
+C583	c	K_TEXTSTART	edit	EXT up (EXT CS+7, 0x1F): moves all text before the gap to after it (0x6319), gap to the text start, cursor home, window rebuilt
+C5D2	c	K_LINEEND	edit	EXT right (EXT CS+8, 0x00): cursor to the column after the last character of the line, within the margins
+C5F7	c	K_HARDREJ	format	EXT H (0xBB): hard rejustify: reflows the paragraph into the current margins whatever the margins of its lines were (margins set to 0-128 while lines are joined, the saved margins 0x63CF/0x63D0 applied to each output line)
+C781	c	JUST_OUT	format	Writes the work line back justified (0xC330) when right justify is on (bit 4 of 0x5C0C clear) and spare spaces remain, else left-aligned (0xC79B)
+C7A8	c	LINE_BLANK	edit	Z when the cursor line is spaces between the margins
+C7C6	c	BLINKCUR	display	Cursor blink: every time 0x63D1 runs out, saves the cell (0xA7E8) and draws the cursor glyph (8x8 in 32-column mode; in 64-column mode the 4-dot glyph from 0xD000 put into the left or right half of the cell), or puts the cell back
+C851	c	MAINLOOP	edit	Editor main loop: blink the cursor until a key comes (0x6352); SYM A (0xE2) goes to the main menu; otherwise the key goes to 0xC8FB, then the row or the whole screen is redrawn
+C8F2	c	K_UNJUST	format	EXT U (0xC2): unjustifies the cursor line (0xC2D2), cursor to its end
+C8FB	c	KEY_DISPATCH	edit	Key dispatcher: second character set mode (bit 4 of 0x5C0B) goes to 0xCA6D; EXT CS+3 (0x1B) types byte 0x1F, EXT CS+4 (0x1C) types 0xF5; 0x20-0x9F type (in GRAPH mode, MODE bit 1, the byte 0x80-0x9F is typed and GRAPH ends); GRAPH (0x0F) toggles the help page of printer codes; other keys looked up in the table 0xC967 (3 bytes each: key, address; 0xFF ends) and jumped to; any key but SS+S ends a pending wrap (0xB811)
+C95B	c	CUR_RIGHT_WRAP	edit	Cursor right inside the margins, to the next line at the right margin
+C967	b	KEY_TABLE	edit	Editor key table: key code, routine address; ends 0xFF at 0xCA47
+CA49	c	HELPTOG	help	EXT 1: help area on or off
+CA57	c	K_CHARSET2	edit	SS+S (0xC3): second character set: the next key 0x20-0x6D types byte key+0x80 (0xA0-0xED); help area shows its table (0x63AD=0x1E)
+CA6D	c	CHARSET2_KEY	edit	Second character set key: types A+0x80, ENTER cancels; mode ends
+CA97	c	K_GRAPH	edit	GRAPH (0x0F): shows the printer control help page (0x63AD=0x18) while GRAPH mode is on, the previous help page (0x63CE) after
+CAAF	c	K_CLRMARGINS	format	EXT _ (EXT SS+0, 0xD0): margins back to the customised defaults 0x6404/0x6405
+CABB	c	WIN_UP	edit	Moves window rows 1-21 up one row (LDIR)
+CACE	c	WIN_DOWN	edit	Moves window rows 0-20 down one row (LDDR)
+CAE3	c	K_SCROLLUP	edit	SS+G (0xCB): scroll up one line (0xCAEA)
+CAEA	c	SCROLL_UP	edit	TOP OF FILE at line 0; else pushes the bottom row after the gap (0xA66F), moves rows down, pulls the line before the gap into row 0 (0xA6C4), scrolls the screen (0xBA91); cursor stays on its text line
+CB22	c	K_SCROLLDN	edit	SS+F (0xCC): scroll down one line (0xCB29)
+CB29	c	SCROLL_DN	edit	Pushes row 0 before the gap (0xA5DF), moves rows up, pulls the next line after the gap into the bottom row (0xA610), scrolls the screen (0xBA85)
+CB4D	c	GAP_FREE	edit	Carry when the gap is smaller than a window line's length + 2 (FILE FULL)
+CB63	c	GAPFITS	buffer	Carry set when BC bytes do not fit in the gap (GAPHI - GAPLO)
+CB6F	c	K_RIGHT	edit	Cursor right (CS+8, 0x09) up to column 127, then to the left margin of the next line
+CB88	c	K_DOWN	edit	Cursor down (CS+6, 0x0A); scrolls at the bottom row, or 4 rows before it unless bit 5 of 0x5C0B (screen-edge scroll setting)
+CBB3	c	K_LEFT	edit	Cursor left (CS+5, 0x08); at column 0 to the right margin of the line above
+CBCC	c	K_UP	edit	Cursor up (CS+7, 0x0B); scrolls at row 0, or 4 rows before it unless bit 5 of 0x5C0B
+CBF5	c	ERR_NOLINE	edit	NO LINE FOUND banner (0xCCA5)
+CBFA	c	ERR_BLKBIG	block	BLOCK TOO BIG banner (0xCC8C)
+CC02	c	ERR_FULL	edit	FILE FULL banner (0xCC5A)
+CC07	c	ERR_TOP	edit	TOP OF FILE banner (0xCC73)
+CC0A	c	ERR_SHOW	edit	Shows a 25-byte banner in window row 23 (0xA300) at the current pan offset, redraws, clears the key queue (0x6382), sets bit 7 of 0x5C38 to restore the status line on the next key; carry
+CC5A	b	BANNERS	edit	Banner messages, 25 bytes each, in the inverse 4-pixel glyphs: code = letter - 'A' + 6, 0x8F = blank: FILE FULL 0xCC5A, TOP OF FILE 0xCC73, BLOCK TOO BIG 0xCC8C, NO LINE FOUND 0xCCA5, WORD FOUND 0xCCBE, WORD NOT FOUND 0xCCD7
+CCF0	t	STATUSTPL	display	Status line template (64 characters), copied to 0x97C0
+CD30	t	-	display	"on ", "off", "aut": the status line values
+CDD5	t	HELPBAR	help	The bar row under the help area (64 characters)
+CE15	t	FIND_TEXT	find	Find prompts: FIND / FIND AND REPLACE, Type word to be replaced/found:, Ignore case? (, ) Y/N, Find word or part word (, ) W/P, With (just ENTER for find only):, Selective or All? (, ) S/A, REPLACE? (Y/N) EDIT to quit; 0xFF-terminated
+CF4B	t	-	help	Line shown in row 23 of the full help page
+D000	b	FONT4	display	4x8 font for the 64-column display, 8 bytes per code 0x00-0xFF, the 4 dots in the low half of each byte
+D800	b	CTRLGLYPHS	display	8x8 glyphs for codes 0x00-0x1F in 32-column mode (0x01 and 0x02 are the ruler marks)
+D900	b	GLYPHS8	display	8x8 glyphs for codes 0x80-0xFF (32-column display, menus, the cursor)
+DD00	t	HELPTEXT	help	Help text: 36 rows of 64 characters (0xDD00-0xE5FF); the help area shows six rows from HELPOFS, the full help page 24 rows from 0xDD00 or 0xE000. 0xEC and 0xED are the SYMBOL SHIFT and EXTEND key glyphs, 0xE8-0xEB the arrow keys
+E600	t	HEADERLINE	edit	Header line, 128 characters
+E680	t	FOOTERLINE	edit	Footer line, 128 characters
+E700	b	CTL_TABLE	print	Control-code table: count, then records (character, length, bytes). Defaults: 0xFE (initialisation) empty; 0x60 -> '#'; GRAPH codes 0x80-0x8F to Epson sequences: 0x8E/0x81 SO/DC4 enlarged, 0x8D/0x82 SI/DC2 condensed, 0x8C/0x83 ESC - 1/0 underline, 0x8B/0x84 ESC 4/5 italics, 0x8A/0x85 ESC E/F emphasised, 0x89/0x86 ESC G/H double strike, 0x88/0x87 ESC M/P elite, 0x8F/0x80 ESC p 1/0 proportional. CR, LF and FF are sent through it too

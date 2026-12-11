@@ -1,0 +1,9 @@
+# Starts TASWORD at the NextZXOS command line, typed after the menu; the steps are in screen.lua.
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+autostart REM end
+key 9 l
+key 11 .TASWORD{ENTER}
+no-network
+mame -nothrottle
+seconds 3000
+timeout 1200

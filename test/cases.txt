@@ -1,0 +1,200 @@
+# Cases for simcmp.py and fmt.lua: what the editor makes of these keys,
+# compared between the original (in SkoolKit's simulator) and the port.
+#
+#   case NAME
+#   keys TEXT     keys, joined over several lines: characters, {ENTER},
+#                 {DELETE}, {LEFT} {RIGHT} {UP} {DOWN}, {EDIT}, {NAME*n}
+#                 for a named key n times,
+#                 {EXT x} (EXTEND, then x: a character, SYM x, CAPS x or a
+#                 name), {SYM x}, {CAPS x}
+#   undo TEXT     keys the port types after the case to put the settings
+#                 back (the original starts every case afresh)
+#
+# Every case starts on a cleared text with the default settings, and stays
+# within 15 lines, the original's window with the help area on.
+
+case wrap
+keys The quick brown fox jumps over the lazy dog. The quick brown fox jumps
+keys  over the lazy dog. Pack my box with five dozen liquor jugs, then go home.
+keys  Sphinx of black quartz, judge my vow!{ENTER}
+
+case wrap-rj-off
+keys {EXT SYM r}The quick brown fox jumps over the lazy dog. The quick brown fox jumps
+keys  over the lazy dog. Pack my box with five dozen liquor jugs, then go home.{ENTER}
+undo {EXT SYM r}
+
+case wrap-off
+keys {EXT SYM w}The quick brown fox jumps over the lazy dog. The quick brown fox jumps
+keys  over the lazy dog.{ENTER}
+undo {EXT SYM w}
+
+case wrap-punct
+keys This line has words that end the line at a full stop. Then a comma, next
+keys  word; and a colon: here is more text to wrap again over the margin.{ENTER}
+
+case wrap-margins
+keys {RIGHT}{RIGHT}{RIGHT}{RIGHT}{EXT SYM 8}
+keys {RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}
+keys {RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}
+keys {RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{EXT SYM 9}{EXT LEFT}
+keys Narrow margins make the word wrap work much harder than the
+keys  default ones, and right justify spreads the spaces.{ENTER}
+undo {EXT SYM 0}
+
+case insert-mode
+keys {EXT SYM i}First line of a paragraph typed in insert mode, long enough to wrap
+keys  onto a second line.{ENTER}Second.{ENTER}
+undo {EXT SYM i}
+
+case rejustify
+keys One{ENTER}two three{ENTER}four five six{ENTER}seven eight nine ten{ENTER}
+keys eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen{ENTER}
+keys nineteen twenty.{ENTER}{ENTER}Next paragraph.{ENTER}
+keys {EXT UP}{EXT j}
+
+case justify-line
+keys A short line to justify{EXT k}{DOWN}{EXT LEFT}Another   line  with   gaps{EXT k}
+keys {DOWN}{EXT LEFT}And one more{EXT u}
+
+case hard-rejustify
+keys Some words on a line that is typed with the default margins and
+keys  wraps once or twice before the end of this paragraph here.{ENTER}{ENTER}
+keys {EXT UP}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{EXT SYM 8}{EXT LEFT}{EXT h}
+undo {EXT SYM 0}
+
+case centre
+keys Centre me{SYM w}and me too please{SYM w}x{SYM w}
+
+case delete-keys
+keys abcdefghij{LEFT}{LEFT}{LEFT}{DELETE}{SYM y}{SYM y}{EXT LEFT}{SYM y}
+keys {ENTER}second line{ENTER}third line{UP}{EXT DELETE}{EXT z}{DOWN}{DOWN}
+keys {SYM i}inserted{UP}{UP}{EXT RIGHT}{SYM u}
+
+case shift-text
+keys word one two{EXT LEFT}{RIGHT}{RIGHT}{SYM e}{SYM e}{RIGHT}{RIGHT}{RIGHT}
+keys {RIGHT}{SYM q}
+
+case auto-insert
+keys The quick brown fox jumps over the lazy dog and runs into the woods
+keys  where it hides from the hunter until the night.{ENTER}
+keys {EXT UP}{RIGHT}{RIGHT}{RIGHT}{RIGHT}{EXT SYM o}very {EXT SYM o}
+undo
+
+case auto-insert-long
+keys {EXT SYM o}The quick brown fox jumps over the lazy dog and runs into the woods
+keys  where it hides from the hunter until the night falls again.{ENTER}
+keys {EXT UP}{RIGHT}{RIGHT}{RIGHT}{RIGHT}small and {DOWN}x
+undo {EXT SYM o}
+
+case tabs
+keys {SYM d}tab{SYM d}two{EXT SYM k}{SYM d}{SYM d}three{ENTER}{SYM d}{SYM d}{SYM d}x
+keys {EXT SYM j}{ENTER}{SYM d}{SYM d}{SYM d}y
+undo {EXT SYM l}
+
+case case-change
+keys hello World{EXT LEFT}{EXT SYM n}{EXT SYM n}{EXT SYM m}{RIGHT}{RIGHT}
+keys {RIGHT}{RIGHT}{RIGHT}{EXT SYM m}
+
+case word-moves
+keys alpha beta gamma delta epsilon{EXT LEFT}{EXT y}y{EXTEND}X{EXT t}t{EXTEND}Y
+keys {EXT RIGHT}{EXT t}{EXTEND}Z
+
+case second-set
+keys a{SYM s}bc{SYM s}{ENTER}d
+
+case printer-codes
+keys a{GRAPH}1b{GRAPH}{GRAPH}c{EXT TRUEVIDEO}{EXT INVVIDEO}d
+
+case lines
+keys first{ENTER}second{ENTER}third{ENTER}fourth{EXT UP}{DOWN}{EXT DELETE}
+keys {DOWN}{EXT z}{EXT DOWN}{UP}{SYM i}new{EXT UP}{SYM g}{SYM f}
+
+case header-footer
+keys Top line{ENTER}Middle{ENTER}Bottom{UP}{UP}{EXT 7}{DOWN}{EXT 6}{EXT 8}{UP}{EXT 5}
+keys {EXT 3}{EXT 4}
+
+case capitals
+keys ab{CAPS 2}cd ef{CAPS 2}gh{EXT SYM e}x
+
+# Blocks: EXT B and EXT V mark, EXT M moves, EXT C copies, EXT O copies and
+# keeps the markers, EXT D deletes after Y.
+
+case block-move
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}five{ENTER}six{ENTER}
+keys {EXT UP}{DOWN}{EXT b}{DOWN}{DOWN}{EXT v}{EXT DOWN}{EXT m}
+
+case block-move-down
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}five{ENTER}six{ENTER}
+keys {UP}{UP}{EXT b}{DOWN}{EXT v}{EXT UP}{DOWN}{EXT m}
+
+case block-copy
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}five{ENTER}six{ENTER}
+keys {EXT UP}{DOWN}{EXT b}{DOWN}{DOWN}{EXT v}{EXT DOWN}{EXT c}x
+
+case block-copy-down
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}five{ENTER}six{ENTER}
+keys {UP}{UP}{UP}{EXT b}{DOWN}{EXT v}{EXT UP}{DOWN}{EXT c}x
+
+case block-copy-first
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}{EXT UP}{EXT b}{DOWN}{DOWN}{EXT v}
+keys {EXT DOWN}{EXT c}x
+
+case block-copykeep
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}five{ENTER}six{ENTER}
+keys {EXT UP}{DOWN}{EXT b}{DOWN}{DOWN}{EXT v}{EXT DOWN}{EXT o}x
+
+case block-delete
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}five{ENTER}six{ENTER}
+keys {EXT UP}{DOWN}{EXT b}{DOWN}{DOWN}{EXT v}{EXT DOWN}{EXT d}qny{EXT b}{EXT d}y
+
+case block-delete-down
+keys one{ENTER}two{ENTER}three{ENTER}four{ENTER}five{ENTER}six{ENTER}
+keys {UP}{UP}{UP}{EXT b}{DOWN}{EXT v}{EXT UP}{DOWN}{EXT d}y
+
+case block-none
+keys one{ENTER}two{ENTER}{EXT UP}{EXT b}{EXT m}{EXT c}{EXT d}y{DOWN}x
+
+# Find and replace: EXT R asks for the text, ignore case, word or part word,
+# the replacement and selective or all; EXT N finds again. Each text typed
+# starts with DELETEs, as the port keeps the last text between cases.
+
+case find
+keys The cat sat on the mat. A fox and a cat.{ENTER}Another cat here.{ENTER}
+keys {EXT UP}{EXT r}{DELETE*20}cat{ENTER}nw{DELETE*20}{ENTER}x{EXT n}y{EXT n}z
+
+case find-case
+keys The Cat sat. A CAT, a cat and a catalogue.{ENTER}{EXT UP}
+keys {EXT r}{DELETE*20}cat{ENTER}yw{DELETE*20}{ENTER}x{EXT n}y{EXT n}z{EXT n}w
+
+case find-part
+keys The cat sat. A catalogue, a bobcat.{ENTER}{EXT UP}
+keys {EXT r}{DELETE*20}cat{ENTER}np{EXT n}y{EXT n}z{EXT n}w
+
+case replace-all
+keys The cat sat on the mat. A fox and a cat.{ENTER}Another cat here.{ENTER}
+keys {EXT UP}{EXT r}{DELETE*20}cat{ENTER}nw{DELETE*20}dog{ENTER}a
+
+case replace-select
+keys The cat sat on the mat with a cat and the cat ran off to see a big cat.{ENTER}
+keys {ENTER}Another cat here.{ENTER}{EXT UP}
+keys {EXT r}{DELETE*20}cat{ENTER}nw{DELETE*20}mouse{ENTER}synyy{EDIT}
+
+case replace-edit
+keys The cat sat on the mat with a cat.{ENTER}{EXT UP}
+keys {EXT r}{DELETE*20}cat{ENTER}nw{DELETE*20}elephant{ENTER}sy{EDIT}
+
+case replace-punct
+keys Is it a cat? Yes, a cat! And cat; and cat.{ENTER}{EXT UP}
+keys {EXT r}{DELETE*20}cat{ENTER}nw{DELETE*20}kitten{ENTER}a
+
+case replace-paras
+keys The quick brown fox jumps over the lazy dog. The quick brown fox jumps
+keys  over the lazy dog. Pack my box with five dozen liquor jugs.{ENTER}{ENTER}
+keys The fox again and again the fox.{ENTER}{EXT UP}
+keys {EXT r}{DELETE*20}fox{ENTER}nw{DELETE*20}hedgehog{ENTER}a
+
+case replace-margin
+keys {RIGHT}{RIGHT}{RIGHT}{EXT SYM 8}{EXT LEFT}cat and dog and cat{ENTER}
+keys cat, then more.{ENTER}{ENTER}cat{ENTER}
+keys {EXT UP}{EXT r}{DELETE*20}cat{ENTER}nw{DELETE*20}lion{ENTER}a
+undo {EXT SYM 0}

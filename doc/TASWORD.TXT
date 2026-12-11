@@ -1,0 +1,513 @@
+
+                        TASWORD FOR THE ZX SPECTRUM NEXT
+
+                                 THE USER GUIDE
+
+This file is the guide to Tasword +3 and Tas-Spell +3 on the ZX Spectrum Next.
+It is a Tasword text file. You can read it in Tasword itself, with the keys that
+it describes.
+
+CONTENTS
+
+(1)  What it is
+(2)  Installing
+(3)  Starting and leaving
+(4)  How the keys are written here
+(5)  The screen
+(6)  Moving the cursor
+(7)  Typing and deleting
+(8)  Margins, tabs and justifying
+(9)  Blocks
+(10) Find and replace
+(11) Header and footer lines
+(12) The main menu
+(13) File names and drives
+(14) Printing
+(15) Data merge
+(16) Customise
+(17) Tas-Spell
+(18) What is different on the Next
+________________________________________________________________________________
+
+
+(1) WHAT IT IS
+==============
+
+Tasword +3 is the word processor that Tasman Software made for the ZX Spectrum
++3 in 1987. Tas-Spell +3 is its spelling checker. This port runs both on the ZX
+Spectrum Next, as one dot command: .TASWORD.
+
+It has the commands, keys, menus and files of the originals. Text files move
+between a +3 and a Next in both directions, with no change.
+________________________________________________________________________________
+
+
+(2) INSTALLING
+==============
+
+Copy the file TASWORD into the folder /dot on the SD card. Tas-Spell and its
+dictionary are part of it.
+
+Tasword keeps its settings in the file C:/SYS/TASWORD.CFG. Menu option T writes
+it. When there is no TASWORD.CFG, Tasword starts with the original's settings.
+
+Tas-Spell starts with USER.DCT, the user dictionary of your Tas-Spell +3 disc
+(side B), in the folder that is current when .TASWORD starts: copy it to that
+folder. The main dictionary is part of .TASWORD.
+
+When you make a new user dictionary in Tas-Spell, Tasword writes its path into
+TASWORD.CFG, and no other setting. Each time .TASWORD starts, Tas-Spell uses the
+user dictionary at that path. When TASWORD.CFG has no path, it uses USER.DCT.
+
+So make a folder for Tasword, for example /tasword, and go to it with CD before
+you start Tasword.
+________________________________________________________________________________
+
+
+(3) STARTING AND LEAVING
+========================
+
+Type .TASWORD and press ENTER. To start with a file, type its name after it,
+for example .TASWORD letter.txt, or .TASWORD "My letter.txt" for a name with
+spaces. Tasword loads it as main menu L does. The name of a folder opens the
+Browser in that folder.
+
+Tasword needs free RAM for its text, its spooler and the dictionary. It takes
+all the RAM that NextZXOS has free for the text, so the text can be as large as
+that RAM. When NextZXOS has too little free RAM, the dot command stops with
+"Not enough free RAM".
+
+To leave, press SYMBOL SHIFT and A for the main menu, then B for "into Basic".
+Tasword puts the machine back as it was and returns to NextBASIC. The text is
+not kept, so save it first. To start again, type .TASWORD.
+________________________________________________________________________________
+
+
+(4) HOW THE KEYS ARE WRITTEN HERE
+=================================
+
+SYM X      Hold SYMBOL SHIFT and press X.
+
+EXT X      Press EXTEND MODE, then press X. EXTEND MODE is CAPS SHIFT and SYMBOL
+           SHIFT pressed together. The bottom line flashes while extend mode is
+           on.
+
+EXT SYM X  Press EXTEND MODE, then hold SYMBOL SHIFT and press X.
+
+A symbol such as ( or + is typed with SYMBOL SHIFT, so EXT ( is EXTEND MODE,
+then SYMBOL SHIFT and 8.
+
+The help page shows SYMBOL SHIFT as a small diamond and EXTEND MODE as a small
+arrow in front of a key. Its titles are in inverse capitals, and its boxes are
+drawn with lines.
+
+These keys are CAPS SHIFT with a number key:
+
+     EDIT        CAPS SHIFT 1
+     CAPS LOCK   CAPS SHIFT 2
+     TRUE VIDEO  CAPS SHIFT 3
+     INV VIDEO   CAPS SHIFT 4
+     GRAPH       CAPS SHIFT 9
+     DELETE      CAPS SHIFT 0
+     BREAK       CAPS SHIFT SPACE
+________________________________________________________________________________
+
+
+(5) THE SCREEN
+==============
+
+Tasword has two display modes. EXT SYM C changes between them.
+
+80 columns. This is the start mode, with the characters at half width. The
+original shows 64 columns here.
+
+40 columns. This mode shows the characters at full width. The original shows 32
+columns here.
+
+A line holds up to 128 characters. The screen shows 80 or 40 of them and moves
+sideways to keep the cursor in view.
+
+From the top, the screen has six rows of help, a bar, 21 rows of text, the ruler
+and the status line. EXT 1 turns the help rows off and on. With the help off,
+there are 28 rows of text. The original has 15 rows of text, or 22 with the help
+off.
+
+The help rows are 80 columns wide in both modes and show part of the help page.
+INV VIDEO shows the next part and TRUE VIDEO the part before. EDIT shows the
+help page: 28 of its 36 rows. Press EDIT again for its last 28 rows, and ENTER
+to go back to the text.
+
+The ruler shows the line between the margins, with a mark at each margin and tab
+stop. The status line shows the line, the column, and whether right justify,
+word wrap, insert and the page-break display are on. With CAPS LOCK on, its
+letters are capitals. A line number of more than four digits goes over the word
+"Line". The cursor is a block in the lower half of the character; customise P
+can change it.
+
+The menus and the prompts use the whole screen, 80 columns by 30 rows. A name
+or text that you type stays on its row, which moves sideways when the text is
+longer than the row. The NextZXOS Browser shows its own screen. Tas-Spell
+spreads the +3's layout over the whole screen, with its questions on the last
+rows.
+________________________________________________________________________________
+
+
+(6) MOVING THE CURSOR
+=====================
+
+arrows        Cursor. Left and right go on to the line before or after.
+EXT up        Start of the text
+EXT down      End of the text
+EXT left      Start of the line
+EXT right     End of the line
+EXT T, EXT Y  One word left, one word right
+SYM G, SYM F  Scroll one line up, one line down
+EXT G, EXT F  Scroll one screen up, one screen down
+EXT Q         Start of the page
+EXT A         Next page
+EXT L         Go to a line number, of up to seven digits
+EXT P         Go to a page number, of up to seven digits
+SYM D         Next tab stop
+
+EXT SYM B turns the page-break display on and off. It draws a dotted line along
+the bottom of the last line of each page. The page length is set in customise L.
+
+
+(7) TYPING AND DELETING
+=======================
+
+Typing replaces the character under the cursor.
+
+EXT SYM I turns insert mode on and off. In insert mode, ENTER and word wrap open
+a new line. They do not move on to the next line.
+
+EXT SYM O turns auto-insert mode on and off. In auto-insert mode, characters go
+in to the left of the cursor and the paragraph is justified again as you type.
+
+EXT SYM W turns word wrap on and off. EXT SYM R turns right justify on and off.
+
+DELETE        Delete the character left of the cursor
+SYM Y         Delete the character under the cursor
+EXT DELETE    Delete the line
+EXT Z         Put the deleted line back above the cursor line
+EXT E         Delete the paragraph. Press Y to confirm.
+SYM I         Insert a blank line
+SYM U         Split the line at the cursor
+SYM E         Move the text right of the cursor one place right
+SYM Q         Move the text left of the cursor one place left
+EXT SYM M     Change a character to lower case
+EXT SYM N     Change a character to upper case
+EXT X         Clear all the text. Press Y to confirm.
+CAPS LOCK     Capitals on and off
+
+SYM S then a key types a character of the second character set.
+
+GRAPH then a key types a printer control character. See (14). On the screen, one
+typed with a digit shows as a block or a line piece, and one typed with a letter
+as an accented letter or a currency sign.
+
+EXT TRUE VIDEO types a forced page break. It prints as a space and starts a new
+page.
+________________________________________________________________________________
+
+
+(8) MARGINS, TABS AND JUSTIFYING
+================================
+
+EXT (         Left margin at the cursor
+EXT )         Right margin at the cursor
+EXT _         Back to the default margins
+EXT +         Set a tab stop at the cursor
+EXT -         Clear the tab stop at the cursor
+EXT SYM H     Clear all the tab stops
+EXT =         Back to the default tab stops
+
+The default margins are columns 1 and 80. A right margin can be up to column
+128. Customise P sets the defaults.
+
+EXT J         Justify the paragraph again, from the cursor line
+EXT H         Hard rejustify: the paragraph into the margins you have now,
+              whatever margins it was typed with
+EXT K         Justify the line
+EXT U         Unjustify the line
+SYM W         Centre the line between the margins
+________________________________________________________________________________
+
+
+(9) BLOCKS
+==========
+
+A block is the whole lines between a start marker and an end marker. The start
+marker shows as a triangle that points right, the end marker as one that points
+left.
+
+EXT B         Start marker, on a new line at the cursor line
+EXT V         End marker, on a new line at the cursor line
+EXT M         Move the block to above the cursor line
+EXT C         Copy the block to above the cursor line
+EXT O         Copy the block, and keep the markers
+EXT D         Delete the block. Press Y to confirm.
+EXT S         Save the block as a text file
+________________________________________________________________________________
+
+
+(10) FIND AND REPLACE
+=====================
+
+EXT R asks for the text to find, whether to ignore case, whether to find whole
+words or parts of words, the text to replace it with, and whether to replace all
+or only the ones you pick. Press ENTER alone at the replacement to find only.
+
+When you pick, Tasword asks "REPLACE? (Y/N)" at each one. EDIT stops.
+
+EXT N finds the next one.
+________________________________________________________________________________
+
+
+(11) HEADER AND FOOTER LINES
+============================
+
+EXT 7         The cursor line becomes the header line
+EXT 6         The header line comes back into the text
+EXT 8         The cursor line becomes the footer line
+EXT 5         The footer line comes back into the text
+
+Printing puts the header and footer on each page when the print options ask for
+them. A saved file keeps them.
+________________________________________________________________________________
+
+
+(12) THE MAIN MENU
+==================
+
+SYM A shows the main menu. It shows the words, characters and lines in the text,
+the characters free, and the drive. Press the capital letter of an option:
+
+P   Print text file
+D   print with Data merge
+S   Save text file
+L   Load text file
+M   Merge text file, at the cursor line
+V   View text file, without loading it
+E   Erase file from disc
+N   reName file on disc
+R   Return to text file
+K   checK spelling, with Tas-Spell
+C   Customise program
+T   save Tasword: write the settings to TASWORD.CFG
+B   into Basic: leave Tasword
+
+With menu confirmation on, the option flashes. Press ENTER to confirm, or DELETE
+to pick again.
+
+The file options show the NextZXOS Browser (section 13). Save renames an older
+file of the same name to .BAK.
+________________________________________________________________________________
+
+
+(13) FILE NAMES AND DRIVES
+==========================
+
+The file options show the NextZXOS Browser where the +3 shows its catalogue. It
+lists the files and folders of the current folder by their long names, sorted.
+Its bottom two rows say what to do:
+
+Load, Merge, View, and the data file of D: highlight the file and press ENTER.
+
+Save, and EXT S for a block: go to the folder and press SPACE. Then type the
+file name and press ENTER. TRUE VIDEO types the last name used. EDIT goes back
+to the menu.
+
+Erase: highlight a file and press E. The Browser asks Y or N.
+
+Rename: highlight a file and press R, then type the new name. EDIT clears the
+name.
+
+In the Browser, the cursor keys move the highlight, ENTER on a folder goes into
+it, EDIT goes up a folder, D shows the next drive and H searches for a name.
+SPACE goes back to Tasword. The drive and folder you go to stay current, also
+when you leave Tasword. The main menu shows the drive.
+
+A name typed after the Browser is a NextZXOS path, for example
+
+     notes.txt
+     /letters/bank.txt
+     C:/letters/bank.txt
+     ../Old letters/A long name for the letter to the bank.txt
+
+A name is taken from the current folder. The name of a folder goes into it and
+shows the Browser again. On the +3 a name was a +3DOS name of up to 12
+characters, with A:, B: or M:.
+
+The Browser sorts the names in RAM that the text does not use: Tasword lends it
+to NextZXOS while the Browser runs. When the text fills the RAM, the Browser
+lists the names in the order they are in the folder.
+
+When NextZXOS gives an error, Tasword shows the NextZXOS message, then waits
+for a key. An error in the Browser shows "Error" and its +3DOS error number. A
+file named after .TASWORD that is not there has its own "File not found"
+screen, as on the +3.
+
+Tasword loads its text files with a PLUS3DOS header, as the +3 saves them, and
+plain text files with no header. In a plain text file, CR ends a line, the byte
+after it is dropped, TAB goes on to the next multiple of 8, and the byte 1A hex
+ends the file.
+
+The text can be as long as the free RAM holds; the original holds 63,486
+bytes. The header of a text file keeps the length, the lines and the words in
+16 bits. A larger number is saved as 65535; the text itself is saved in full,
+and Tasword counts it again when it loads the file. A +3 cannot load a text of
+more than 63,486 bytes.
+________________________________________________________________________________
+
+
+(14) PRINTING
+=============
+
+The Next has no printer port of its own. Tasword prints through the NextZXOS
+printer driver, the driver with the ID "P". Install the driver for your printer
+interface first. Without one, main menu P and D show "No printer driver" after
+the print options.
+
+The +3 had two versions of Tasword, for serial and parallel printers. The Next
+has one. The driver drives the printer.
+
+Main menu P shows the print options:
+
+     start at line, finish at line
+     number of copies
+     line spacing
+     start page number
+     left print margin
+     single sheet
+     FF at page breaks
+     header, footer
+     page numbers, at bottom, at sides
+     FF after printing
+
+ENTER keeps a value. INV VIDEO starts the list again. TRUE VIDEO prints at once
+with the rest unchanged. EDIT goes back to the menu. EDIT also stops printing.
+
+GRAPH and a key type a printer control character. The default printer table has
+Epson codes for enlarged, condensed, underline, italics, emphasised, double
+strike, elite and proportional print. Each is a pair: one code turns it on and
+one turns it off. Customise T changes the table.
+
+When the first line of the text starts with $, the text is a print list. Each
+line after it is the name of a file. Tasword loads and prints each file in turn,
+and the page numbers go on from file to file.
+
+Print spooling is set in customise P. With it on, the bytes go into a spooler in
+RAM, and the frame interrupt sends them to the printer. SYMBOL SHIFT and BREAK
+empties the spooler. The spooler holds 8K. On the +3 it held 6,912 bytes.
+________________________________________________________________________________
+
+
+(15) DATA MERGE
+===============
+
+Main menu D prints the text once for each record of a data file. It asks for the
+print options, shows the Browser to pick the data file, and then asks for All or
+Selected records. With Selected, Tasword shows each record: P prints it, S skips
+it, EDIT stops.
+
+In the data file, a field is a line that starts with & and its letter. The lines
+after it that do not start with & belong to the same field. A blank line ends a
+record.
+
+In the text, after the merge character &:
+
+&X            the field X of the record
+&"prompt"     asks for text when it prints
+&n            a number n, one more for each record
+&&X=value ... &&
+              prints the text between only when the test holds. The tests are =,
+              <, > and <>.
+
+The example files are on the +3 disc: MERGE.DAT and the TEXT files.
+________________________________________________________________________________
+
+
+(16) CUSTOMISE
+==============
+
+Main menu C shows the customise menu. EDIT goes back to the main menu.
+
+L   define page Layout: the page length and the gaps around the header, the
+    footer and the page numbers
+I   Initialisation sequence: bytes sent to the printer before it prints
+T   character Translations: the printer table
+P   Change program: colours, cursor, default margins, the merge and file print
+    characters, spaces after full stops, print spooling, menu confirmation,
+    unlock help, screen edge scroll
+
+The +3's C, configure printer, is not on the Next: the NextZXOS printer driver
+drives the printer interface. Customise P has no RAM disc size and no suppress
+catalogue on the Next, as the Browser takes the catalogue's place.
+
+Main menu T keeps every setting in TASWORD.CFG: the settings, the default tab
+stops, the help text, the header and footer lines, the print settings and the
+printer table. Tasword reads the file when it starts.
+
+With unlock help on, EXT 3 copies the help rows on show into the text, and EXT 4
+copies the first six text rows back into the help. Main menu T keeps the changed
+help.
+________________________________________________________________________________
+
+
+(17) TAS-SPELL
+==============
+
+Main menu K starts Tas-Spell. The first time, it reads its dictionary into RAM.
+After that, it needs no disc swaps.
+
+T   check Text: lists each word that is not in the dictionary, with its line and
+    column, on the screen or the printer
+C   Check word: shows close words as suggestions
+A   Anagrams
+W   Wild characters: ? stands for any one letter
+V   View dictionary, from a word you type
+U   User dictionary: add a word, view, delete a word, or change to another user
+    dictionary
+
+EDIT leaves Tas-Spell.
+
+EXT W in the editor checks the word at the cursor.
+
+A user dictionary can hold as many words as the free part of the text RAM
+holds, and is checked in full. View shows 26 words a screen; press a key for the
+next screen.
+
+U then C shows the Browser. Highlight a user dictionary and press ENTER to use
+it. For a new one, go to its folder, press SPACE and type its name; Y makes it.
+A name typed with a drive, or that starts with /, is used as typed.
+
+A wild word search with two letters that no word starts with finds nothing and
+asks for another word. View dictionary from a word after the last word shows
+the last word and the end of the dictionary.
+________________________________________________________________________________
+
+
+(18) WHAT IS DIFFERENT ON THE NEXT
+==================================
+
+-  .TASWORD is a dot command. Tas-Spell is part of it.
+-  80 and 40 columns, where the +3 has 64 and 32.
+-  21 rows of text, or 28 with the help off, where the +3 has 15 or 22.
+-  The menus and prompts use the whole 80 by 30 screen.
+-  File names are NextZXOS paths.
+-  The NextZXOS Browser takes the place of the catalogue and the name
+   prompts: files, folders and drives are picked there, and files erased
+   and renamed there.
+-  NextZXOS errors show the NextZXOS message.
+-  Printing goes through the NextZXOS "P" driver.
+-  The spooler holds 8K.
+-  There is no customise C, and customise P has no RAM disc and no
+   suppress catalogue.
+-  Main menu T writes TASWORD.CFG, with no disc prompts.
+-  Main menu B ends the dot command. The text is not kept.
+-  Tas-Spell keeps the dictionary in RAM and asks for no discs.
+-  The text can be as large as the free RAM.
+-  A user dictionary can hold as many words as the free RAM holds.
+-  There is no Tasprint printer driver and no T2T3 tape converter.
+

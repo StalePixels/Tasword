@@ -1,0 +1,12 @@
+# Installs the capture printer driver (twcap/TWCAP.DRV, make -C test/twcap),
+# then starts TASWORD at the NextZXOS command line, typed after the menu; the steps are in sysvars.lua.
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+put $TW_ROOT/build/twcap/TWCAP.DRV /tasword/TWCAP.DRV
+autostart .install /tasword/TWCAP.DRV
+autostart REM end
+key 9 l
+key 11 .TASWORD{ENTER}
+no-network
+mame -nothrottle
+seconds 900
+timeout 600

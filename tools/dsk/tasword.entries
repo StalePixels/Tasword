@@ -1,0 +1,166 @@
+# Entry points the trace cannot find for itself; codemap.py gives the format.
+62D4 # jump table slot
+62D7 # jump table slot
+62DA # jump table slot
+62DD # jump table slot
+62E0 # jump table slot
+62E3 # jump table slot
+62E6 # jump table slot
+62E9 # jump table slot
+62EC # jump table slot
+62EF # jump table slot
+62F2 # jump table slot
+62F5 # jump table slot
+62F8 # jump table slot
+62FB # jump table slot
+62FE # jump table slot
+6301 # jump table slot
+6304 # jump table slot
+6307 # jump table slot
+630A # jump table slot
+630D # jump table slot
+6310 # jump table slot
+6313 # jump table slot
+6316 # jump table slot
+6319 # jump table slot
+631C # jump table slot
+631F # jump table slot
+6322 # jump table slot
+6325 # jump table slot
+6328 # jump table slot
+632B # jump table slot
+632E # jump table slot
+6331 # jump table slot
+6334 # jump table slot
+6337 # jump table slot
+633A # jump table slot
+633D # jump table slot
+6340 # jump table slot
+6343 # jump table slot
+6346 # jump table slot
+6349 # jump table slot
+634C # jump table slot
+634F # jump table slot
+6352 # jump table slot
+6355 # jump table slot
+6358 # jump table slot
+635B # jump table slot
+635E # jump table slot
+6361 # jump table slot
+6364 # jump table slot
+6367 # jump table slot
+636A # jump table slot
+636D # jump table slot
+6370 # jump table slot
+6373 # jump table slot
+6376 # jump table slot
+6379 # jump table slot
+637C # jump table slot
+637F # jump table slot
+6382 # jump table slot
+6385 # jump table slot
+inline 6C16 2 # +3DOS call gate: the DOS routine address follows the CALL
+664F # start-up continuation, run through the vector at 0x661C (JP (HL) at 0x664E)
+6C4F # return path of the +3DOS gate, pushed as the return address at 0x6C33
+A400 # TC1 jump table slot
+A403 # TC1 jump table slot
+A406 # TC1 jump table slot
+A409 # TC1 jump table slot
+9800 # TC3 (customise overlay) entry
+inline 7D62 4 # prints a string: screen position word, then string address word, after the CALL
+A4C3 # editor key table 0xC967, key code 0x0E
+B795 # editor key table 0xC967, key code 0x0D
+C087 # editor key table 0xC967, key code 0x07
+C225 # editor key table 0xC967, key code 0x06
+A946 # editor key table 0xC967, key code 0x04
+A955 # editor key table 0xC967, key code 0x05
+CBB3 # editor key table 0xC967, key code 0x08
+CB88 # editor key table 0xC967, key code 0x0A
+CBCC # editor key table 0xC967, key code 0x0B
+CB6F # editor key table 0xC967, key code 0x09
+C20E # editor key table 0xC967, key code 0x0C
+AB60 # editor key table 0xC967, key code 0xCD
+C13F # editor key table 0xC967, key code 0xC8
+CB22 # editor key table 0xC967, key code 0xCC
+CAE3 # editor key table 0xC967, key code 0xCB
+C510 # editor key table 0xC967, key code 0xAC
+C17F # editor key table 0xC967, key code 0xC7
+CA57 # editor key table 0xC967, key code 0xC3
+C532 # editor key table 0xC967, key code 0xC5
+C1A5 # editor key table 0xC967, key code 0xC9
+C216 # editor key table 0xC967, key code 0xC6
+CA49 # editor key table 0xC967, key code 0x11
+A479 # editor key table 0xC967, key code 0x13
+A49E # editor key table 0xC967, key code 0x14
+AC64 # editor key table 0xC967, key code 0x15
+AC69 # editor key table 0xC967, key code 0x16
+AC8C # editor key table 0xC967, key code 0x17
+AC87 # editor key table 0xC967, key code 0x02
+BC64 # editor key table 0xC967, key code 0xE3
+BCA0 # editor key table 0xC967, key code 0xC4
+BE81 # editor key table 0xC967, key code 0xE0
+BDC3 # editor key table 0xC967, key code 0xE4
+BC20 # editor key table 0xC967, key code 0xB4
+ADAE # editor key table 0xC967, key code 0xBC
+AD88 # editor key table 0xC967, key code 0xBD
+C5F7 # editor key table 0xC967, key code 0xBB
+C416 # editor key table 0xC967, key code 0xB0
+C313 # editor key table 0xC967, key code 0xB1
+B3CD # editor key table 0xC967, key code 0xC0
+BE85 # editor key table 0xC967, key code 0xA7
+AF79 # editor key table 0xC967, key code 0xA6
+BE7D # editor key table 0xC967, key code 0xBE
+B39D # editor key table 0xC967, key code 0xAD
+BC07 # editor key table 0xC967, key code 0xB2
+ADFF # editor key table 0xC967, key code 0xBA
+BD42 # editor key table 0xC967, key code 0xE5
+ABCD # editor key table 0xC967, key code 0xA5
+C8F2 # editor key table 0xC967, key code 0xC2
+BC90 # editor key table 0xC967, key code 0xE1
+B37C # editor key table 0xC967, key code 0xB3
+AD40 # editor key table 0xC967, key code 0xB9
+C047 # editor key table 0xC967, key code 0xC1
+BFD5 # editor key table 0xC967, key code 0xB8
+ADCA # editor key table 0xC967, key code 0x1A
+AC4C # editor key table 0xC967, key code 0x1D
+ACB8 # editor key table 0xC967, key code 0x1E
+C583 # editor key table 0xC967, key code 0x1F
+C5D2 # editor key table 0xC967, key code 0x00
+C3B0 # editor key table 0xC967, key code 0x18
+AC02 # editor key table 0xC967, key code 0xA9
+ABEF # editor key table 0xC967, key code 0xCF
+CAAF # editor key table 0xC967, key code 0xD0
+A934 # editor key table 0xC967, key code 0xDC
+A5D2 # editor key table 0xC967, key code 0xDA
+ABB5 # editor key table 0xC967, key code 0xD8
+C03F # editor key table 0xC967, key code 0xBF
+AB9F # editor key table 0xC967, key code 0xAE
+AB89 # editor key table 0xC967, key code 0xAA
+ABC1 # editor key table 0xC967, key code 0xAB
+B58C # editor key table 0xC967, key code 0xDD
+B59B # editor key table 0xC967, key code 0xDE
+B5AB # editor key table 0xC967, key code 0xDF
+A7D7 # editor key table 0xC967, key code 0xD6
+AD80 # editor key table 0xC967, key code 0xB6
+6FEE # main menu table 0x93CF, item 0
+6FEA # main menu table 0x93CF, item 1
+78A8 # main menu table 0x93CF, item 2
+6FF5 # main menu table 0x93CF, item 3
+6FF8 # main menu table 0x93CF, item 4
+6FFC # main menu table 0x93CF, item 5
+87CB # main menu table 0x93CF, item 6
+704B # main menu table 0x93CF, item 7
+7004 # main menu table 0x93CF, item 8
+7009 # main menu table 0x93CF, item 9
+7EC2 # main menu table 0x93CF, item 10
+865E # main menu table 0x93CF, item 11
+7007 # main menu table 0x93CF, item 12
+980F # customise menu table 0x9E36, key L (page layout)
+986E # customise menu table 0x9E36, key I (printer initialisation)
+9887 # customise menu table 0x9E36, key T (character translations)
+98FE # customise menu table 0x9E36, key P (change program)
+9A71 # customise menu table 0x9E36, key C
+inline 6322 4 # jump table slot for the string printer 0x7D62, same inline arguments
+extern 9C00 # TASSPELL.BIN, loaded at 0x9C00 by the main menu's K option (0x7009)
+extern F000 # TC4.BIN, Tas-Spell's resident part, loaded at 0xF000 at start-up (0xB30F)
+extern C000 # tasprint.bin, an optional printer driver loaded into bank 6 at 0xC000 (0xB2E5)

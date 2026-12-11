@@ -1,0 +1,15 @@
+# Installs the capture printer driver, then starts TASWORD at the NextZXOS
+# command line, typed after the menu; the steps are in pcust.lua, the print
+# case in $TW_PRT (prtsim.py writes it from pcustcases.txt). Into BASIC
+# ends the program, and pcust.lua types .TASWORD again, which reads the
+# settings file it saved.
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+put $TW_ROOT/build/twcap/TWCAP.DRV /tasword/TWCAP.DRV
+autostart .install /tasword/TWCAP.DRV
+autostart REM end
+key 9 l
+key 11 .TASWORD{ENTER}
+no-network
+mame -nothrottle
+seconds 1500
+timeout 900

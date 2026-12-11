@@ -1,0 +1,25 @@
+  10 REM last altered 19th february 1988
+  20 GO TO 30
+  30 CLEAR 29999:
+  40 LET i=62100
+  50 READ n: POKE i,n
+  60 LET i=i+1: IF i<62115 THEN GO TO 50
+  70 DATA 1,48,117,33,00,125,54,19,35,11,120,177,32,-8,201
+  80 RANDOMIZE USR 62100
+  85 CLS : PRINT "Text files must be 30k bytes maximum"
+  90 PRINT " Place disc in drive a;wind tape to position of the text file to transfer to disc then press play"
+ 100 LOAD "t:"
+ 110 LOAD "" CODE 32000
+ 120 PRINT "enter new name for file": INPUT v$: IF v$="" OR LEN v$ >8 THEN GO TO 120
+ 130 CLS : PRINT "Is it a tasword two file": LOAD "a:"
+ 140 LET q=31660
+ 150 FOR j=1 TO LEN v$: LET g= CODE v$(j): POKE q,g: LET q=q+1: NEXT j
+ 160 POKE q,255
+ 170 INPUT c$: IF c$ = "y" OR c$ = "Y" THEN GO TO 210
+ 190 LOAD "a:": LOAD "t2t3.bin" CODE 30200
+ 195 PRINT "replace tasword disc and press enter to continue": INPUT q$
+ 200 RANDOMIZE USR 30200: GO TO 220
+ 210 LOAD "TW2CODE.BIN" CODE 30200
+ 214 PRINT "Press enter to continue": INPUT q$
+ 215 RANDOMIZE USR 30200
+ 220 CLS

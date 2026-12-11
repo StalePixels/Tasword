@@ -1,0 +1,42 @@
+# Starts TASWORD at the NextZXOS command line, typed after the menu, with
+# 30 files with long names and a folder in the current folder, put there in
+# reverse order, for the browser's order; the steps are in catalogue.lua.
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+put $TW_ROOT/test/merge.dat /A_folder_with_a_long_name/inside.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_30.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_29.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_28.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_27.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_26.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_25.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_24.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_23.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_22.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_21.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_20.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_19.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_18.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_17.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_16.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_15.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_14.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_13.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_12.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_11.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_10.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_09.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_08.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_07.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_06.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_05.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_04.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_03.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_02.txt
+put $TW_ROOT/test/merge.dat /A_catalogue_entry_with_a_long_name_number_01.txt
+autostart REM end
+key 9 l
+key 11 .TASWORD{ENTER}
+no-network
+mame -nothrottle
+seconds 300
+timeout 400

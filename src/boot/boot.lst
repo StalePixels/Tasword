@@ -1,0 +1,3 @@
+boot.c
+../../build/gen/boot_data.c
+../../build/gen/font_data.c

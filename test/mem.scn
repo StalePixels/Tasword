@@ -1,0 +1,16 @@
+# Installs TWHOG.DRV, which holds RAM pages 62-221, and the capture printer
+# driver, then starts TASWORD at the NextZXOS command line, typed after the
+# menu, which comes later: .install fills each page it holds. The steps are
+# in mem.lua.
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+put $TW_ROOT/build/twcap/TWCAP.DRV /tasword/TWCAP.DRV
+put $TW_ROOT/build/twcap/TWHOG.DRV /tasword/TWHOG.DRV
+autostart .install /tasword/TWHOG.DRV
+autostart .install /tasword/TWCAP.DRV
+autostart REM end
+key 25 l
+key 27 .TASWORD{ENTER}
+no-network
+mame -nothrottle
+seconds 600
+timeout 600

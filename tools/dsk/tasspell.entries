@@ -1,0 +1,44 @@
+# Entry points the trace cannot find for itself; codemap.py gives the format.
+# Image: TASSPELL.BIN at 0x9C00 and TC4.BIN at 0xF000 (image.py).
+9C00 # TASSPELL.BIN entry, JP from Tasword TC2 0x702D
+9C56 # exit stub, copied to 0x5DC0 and run there (JP 0x5DC0 at 0x9C53)
+F000 # TC4.BIN entry, CALL from Tasword TC1 0xB38E (check word)
+# Case targets of the switch dispatcher 0xE965 (table after the CALL)
+ABF9 # menu T: check text
+ABFF # menu C: check word
+AC05 # menu A: anagrams
+AC0B # menu W: wild characters
+AC11 # menu V: view dictionary
+AC17 # menu U: user dictionary
+AC1D # menu default
+AC3F # code after the main menu switch table
+BC89 # switch at 0xBCF1
+BCA9 # switch at 0xBCF1
+BCD5 # switch at 0xBCF1, default
+BD0C # code after the switch table at 0xBCF4
+BFC1 # user dictionary menu A: add a word
+BFD8 # user dictionary menu D: delete a word
+BFEF # user dictionary menu V: view
+BFF8 # user dictionary menu C: change dictionary
+C001 # user dictionary menu default
+C01B # code after the switch table at 0xC007
+CD1F # switch at 0xCD40, case 0
+CD2A # switch at 0xCD40, case 1
+CD35 # switch at 0xCD40, case 2
+CD53 # switch at 0xCD40, default (after the table)
+# +3DOS call gates: the DOS routine address follows the CALL
+inline 5E88 2 # TASSPELL's gate, copied from 0xDDFD at start-up
+inline 5DC0 2 # TC4's gate, copied from 0xF979 at start-up
+# HiSoft C long constants: four bytes follow the CALL
+inline E542 4 # TASSPELL: load inline long into the secondary accumulator 0xEEA2
+inline E54F 4 # TASSPELL: load inline long into the primary accumulator 0xEE9A
+inline FA3B 4 # TC4: load inline long into the secondary accumulator 0xFEE5
+inline FA48 4 # TC4: load inline long into the primary accumulator 0xFEDD
+extern 5DC0 # TC4's or the exit stub's copy of the +3DOS gate, copied below 0xC000 at run time
+extern 5E88 # TASSPELL's copy of the +3DOS gate (from 0xDDFD), copied at run time
+extern 62DA # Tasword TC2 service table: printer byte
+extern 630A # Tasword TC2 service table: map a text address
+extern 630D # Tasword TC2 service table: unmap
+extern 636A # Tasword TC2 service table: open a file
+extern 636D # Tasword TC2 service table: close
+extern 637F # Tasword TC2 service table: read a file

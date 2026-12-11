@@ -1,0 +1,4 @@
+spell1.c
+../../lib/gitinit2gameshit/src/file/sp_dot_data_open.c
+../../lib/gitinit2gameshit/src/file/sp_dot_data_seek.c
+../../lib/gitinit2gameshit/src/file/sp_dot_data_read.c

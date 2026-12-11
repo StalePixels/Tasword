@@ -1,0 +1,114 @@
+# Annotation of the Tas-Spell disassembly; mkctl.py gives the format.
+# The image holds TASSPELL.BIN at 0x9C00 and TC4.BIN at 0xF000 (image.py).
+# Both are compiled C (HiSoft C style: frame set-up through 0xE465/0xFCE6,
+# 32-bit longs in accumulators at 0xEE9A/0xEEA2 and 0xFEDD/0xFEE5).
+# Calls below 0x9C00 go to Tasword's TC2 jump table (0x62D4-0x6387) or to
+# the code each program copies into low RAM (0x5DC0, 0x5E88).
+# PART: spell (TASSPELL.BIN), check (TC4.BIN), lib (C run-time), '-'.
+# ADDR	KIND	LABEL	PART	TITLE
+9C00	c	TS_ENTRY	spell	Entry, JP from Tasword's main menu (TC2 0x702D): JP 0x9C20
+9C03	s	-	spell	Unused
+9C20	c	TS_START	spell	Start: copies the +3DOS gate 0xDDFD-0xDEBE to 0x5E88, falls through the name bytes at 0x9C2E (they run as harmless instructions), copies "USER.DCT" to 0x5F50, runs the program (0xAB16), then copies the exit stub 0x9C56 to 0x5DC0 and jumps there
+9C2E	t	TS_USERDCT	spell	Default user dictionary name, 0xFF-terminated; executed as instructions on the way to 0x9C37 (LD D,L ... RST 0x38)
+9C37	c	-	spell	Copies the name to 0x5F50
+9C56	c	TS_EXITSTUB	spell	Exit stub, run at 0x5DC0 (relative jumps only, but JP NC,0x9C58 and the name addresses still point into TASSPELL): reloads A:TC1.BIN to 0xA400, A:TASTABLE.BIN to 0xD000, A:TC4.BIN to 0xF000 (TC2 0x636A open, 0x637F read, 0x636D close), copies the user dictionary name 0x5F50 to 0xFFF0 in TC4, returns A=2 to Tasword; when TC1 will not open, 0xB178 asks for the Tasword disc
+9CAB	t	-	spell	File names "A:TC1.BIN", "A:TASTABLE.BIN", "A:TC4.BIN", 0xFF-terminated
+9CCE	c	TS_CHECKTEXT	spell	Check text (menu T): walks Tasword's text from 0x63F6 (or after the gap at 0x63B1 when 0x63F6 = 0x63AF), takes each word (0xA139), looks it up in the main dictionary (0xA403), the session list (0xA802) and the open user dictionary (0xAACF), and lists each unknown word with its line and column, on screen a page at a time ("More Y/N ?") or on the printer; asks "Output to the printer" and "Single letter trapping" first
+A139	c	TS_NEXTWORD	spell	Next word from Tasword's text at virtual address ARG into the buffer ARG2: reads bytes through 0xA3EE, skips the gap 0x63AF-0x63B1, counts lines (byte 0 ends a line: 0xF414) and columns (0xF416), stops at 22 characters, returns the next address or 0xFFFF at the end of the text
+A390	c	TS_ISWORDCH	spell	1 when the character is A-Z, a-z or an apostrophe
+A3EE	c	TS_TEXTBYTE	spell	Byte of Tasword's text at virtual address ARG: TC2 0x630A pages the bank (0x6CF7) and gives the 0xC000 address, then TC2 0x630D
+A403	c	TS_LOOKUP	spell	Looks a word up in DICTION.ARY: single letters (A and I pass, others fail when single letter trapping is on); index entry 0xF41C + 108*first + 4*second (letters as 0-25; 'AA' is offset 0; an entry of -1 moves on to the next pair); seeks there (0xDDC0), decodes words (0xBAC9) and narrows by strncmp on 2, 3, ... letters, then strcmp; returns 1 when found
+A802	c	TS_CACHEPUT	spell	After a dictionary hit: finds the word in the common-word cache at 0xEA2C and relinks it at the front of the list (link words), or takes over the last slot
+A920	c	TS_CACHEHIT	spell	1 when the word is one of the 31 slots of the common-word cache (0xEA2E + 24*n, strcmp); checked before the dictionary
+A982	c	-	spell	Prints an unknown word with its position to the printer (through 0xAA2F)
+AA2F	c	-	spell	Printer output: calls Tasword's printer vector TC2 0x62DA
+AACF	c	TS_USERLOOKUP	spell	Looks a word up in the open user dictionary (file 5): rewinds to the saved position (0xBD78), reads 0-terminated words (0xBC19) and compares (strcmp 0xE400)
+AB16	c	TS_MAIN	spell	Main: asks for the dictionary disc, opens diction.inx and reads its 2916 bytes to 0xF41C (over TC4), closes it, opens diction.ary (handle in 0xECEC, kept open), then the menu loop: 0xADC5 draws it, a key goes through the switch at 0xAC20 (T, C, A, W, V, U), EDIT leaves
+AC23	w	-	spell	Switch table for the main menu: count, then (key, address) pairs, then the default
+AC3F	c	-	spell	Main menu: closes the dictionary and returns
+AC6A	t	-	spell	Messages of the start-up: dictionary disc, file names diction.inx and diction.ary, not-found prompts, Tasword disc prompt
+AD93	c	TS_CLS	spell	Clears the screen (ROM 0x0DAF)
+AD9D	c	TS_PRINTAT	spell	Prints a string at a screen position (0xDEEC, 0xE342)
+ADC5	c	TS_MENU	spell	Draws the Tas-Spell menu
+AE5F	t	-	spell	Menu text
+AF34	c	TS_INPUT	spell	Reads a typed word into a buffer (up to ARG2 characters), upper case; returns its length, or a code for EDIT
+B178	c	-	spell	Asks for a Tasword disc in drive A ("The disc is not a TASWORD disc" at 0xB1B8)
+B20A	c	TS_UCLOSE	spell	Closes the user dictionary (file 5, DOS_CLOSE)
+B499	t	TS_STRINGS	spell	DICTION.ARY's ending and fragment strings (the same as TC4 0xF574)
+B664	c	TS_VIEW	spell	View dictionary (menu V): finds the typed start word (0xA403) and lists the dictionary from there, page by page
+BAC9	c	TS_DECODE	spell	Decodes the next DICTION.ARY record into the buffer ARG (front compression and fragments, as TC4 0xF746); returns the first letter, 0x1A at the end of the file
+BC19	c	TS_UREAD	spell	Reads one 0-terminated word from the user dictionary (file 5, DOS_BYTE_READ)
+BCF4	w	-	spell	Switch table: count, (value, address) pairs, default
+BD0C	c	-	spell	Code after the switch table
+BD2E	c	TS_UOPEN	spell	Opens the user dictionary named at 0x5F50 as file 5 (DOS_OPEN, C=3, D=0, E=1); 1 when it opened
+BD4B	c	TS_UWRITE	spell	Writes a 0-terminated word to file 5 (DOS_BYTE_WRITE), terminator included
+BD66	c	TS_UMARK	spell	Saves file 5's position (DOS_GET_POSITION) at 0x5F7D
+BD78	c	TS_UREWIND	spell	Sets file 5 back to the position saved at 0x5F7D (DOS_SET_POSITION)
+BE70	c	TS_USERMENU	spell	User dictionary (menu U): add, view, delete, change dictionary
+C007	w	-	spell	Switch table for the user dictionary menu (A, C, D, V)
+C01B	c	-	spell	Code after the switch table
+C10B	c	TS_UCHANGE	spell	Change dictionary: reads a name into 0x5F50, opens it, offers to create it
+C2A5	c	TS_UADD	spell	Add a word: reads up to 26 words of the user dictionary into 0xEFE7 (23 bytes each); when there are 26, "Dictionary full"; otherwise puts the new word in alphabetical place and writes the file again
+C750	c	TS_CLRLINE	spell	Clears part of a screen line before a message
+C76C	c	TS_CHECKWORD	spell	Check word (menu C): looks the typed word up (0xA403); when it is not there, offers suggested spellings: 0xCE4A scans the dictionary near the word and 0xCCF9 shows the best as Close, Fair or Poor Match
+CCF9	c	TS_SHOWMATCH	spell	Shows the suggestions in three columns by score (switch at 0xCD40: 0 Close, 1 Fair, 2 Poor)
+CD43	w	-	spell	Switch table: count, (value, address) pairs, default
+CD53	c	-	spell	Code after the switch table
+CE4A	c	TS_SUGGEST	spell	Suggestion scan: decodes words from the seek position; stops when the first letter (mode 1) or the first two (mode 2) no longer match; scores each word as |lenA-lenB| + (lenA-common) + (lenB-common), where common is the matching run from the front plus the matching run from the back, capped; keeps the 10 lowest scores and their words
+D21C	c	-	lib	abs()
+D24E	c	TS_ANAGRAM	spell	Anagrams (menu A): sorts the typed word's letters (0xD6C5), seeks by the index (0xF41C), decodes words (0xBAC9), sorts each one's letters and compares (strcmp); lists matches
+D6C5	c	TS_SORTCH	spell	Sorts the characters of a string (Shell sort, gap halving)
+D7C0	c	TS_WILD	spell	Wild characters (menu W): lists dictionary words that match a word with ? for each unknown character
+DD5C	c	TS_FOPEN	lib	fopen through TC2 0x636A
+DD86	c	TS_FCLOSE	lib	fclose (TC2 0x636D)
+DDC0	c	TS_FSEEK	lib	fseek to a long position (DOS_SET_POSITION through 0x5E88)
+DDFD	b	TS_GATE	spell	+3DOS call gate, copied to 0x5E88 at start-up (a copy of Tasword's 0x6C16, relocated: the DOS address follows the CALL; pages ROM 2 and bank 7, restores, reports errors with the ROM's messages)
+DEBF	c	TS_FREAD	lib	fread (DOS_READ through 0x5E88)
+DEEC	c	TS_AT	lib	Sets the print position (row, column) in 0xDF7F-0xDF81
+E30C	c	TS_PUTS	lib	Prints a string
+E400	c	-	lib	strcmp
+E40B	c	-	lib	strncmp
+E438	c	-	lib	toupper
+E465	c	-	lib	C function frame set-up (saves IX, IY; DE = locals size)
+E8FE	c	-	lib	== (HL = 1 when HL = DE)
+E90D	c	-	lib	!= (HL = 1 when HL <> DE)
+E965	c	TS_SWITCH	lib	switch: the CALL is followed by a count, (value, address) pairs and a default address; jumps, never returns to the table
+E9A7	c	-	lib	Waits for a key (LAST_K, FLAGS bit 5)
+E9BD	c	-	lib	strcpy
+EA2C	b	TS_CACHE	spell	Common-word cache: head pointer, then 31 slots of 24 bytes (link word, 22-byte word); seeded with THE, AND, OF, IN, AT ...
+ECF6	w	TS_ENDTAB	spell	Pointers to the 8 ending strings (index h >> 5)
+ED06	w	TS_FRAGTAB	spell	Pointers to the 128 fragments (index c AND 127)
+EE06	b	-	spell	Variables of the user dictionary code
+EE13	b	-	lib	Character class table (bit 0: letter)
+F000	c	TC4_ENTRY	check	TC4 entry (CALL from Tasword TC1 0xB38E): JP 0xF8B3
+F003	c	TC4_CHECK	check	Checks one word: opens diction.ary, gets its length (0xF890), normalises the word (0xF28A), binary search: mid = (lo+hi)/2, seek, skip to the byte after the next 0 byte (0xF213: a record that starts afresh), decode (0xF746), strcmp; when the window holds no more sync points, a linear scan (0xF3D0); then closes; when not found, the user dictionary (0xF48B); 0 = found, -1 = not found or no file
+F1DE	t	-	check	"diction.ary" and the not-found message
+F213	c	TC4_SYNC	check	Reads bytes from file position ARG until a 0 byte, leaving the position after it
+F28A	c	TC4_NORM	check	Copies the word: letters and apostrophes, upper case (up to 0x800 characters)
+F3D0	c	TC4_SCAN	check	Linear scan from position ARG: decodes words until one is equal (0) or greater (-1)
+F44A	c	TC4_UREAD	check	Reads one 0-terminated word from the user dictionary into 0xFEB4
+F48B	c	TC4_USER	check	Looks the word up in the user dictionary named at 0xFFF0 (0xFF-terminated; 0xFF at 0xFFF0 means none): linear, word by word
+F54D	t	-	check	"User dictionary not found!", "Hit any key"
+F574	t	TC4_STRINGS	check	DICTION.ARY's ending strings (S ING LY ED D Y R) and its 127 fragments
+F746	c	TC4_DECODE	check	Decodes one DICTION.ARY record into buffer ARG, which holds the previous word: header byte h keeps h AND 31 letters of the previous word; h >> 5 > 0 appends ending (0xFD58 table); h >> 5 = 0 appends fragments (0xFD68 table, index c AND 127) until a byte with bit 7 set; returns the length, 0 at the end of the file
+F890	c	TC4_FLEN	check	File length (DOS_GET_EOF) as a long
+F8B3	c	TC4_START	check	Copies the +3DOS gate 0xF979 to 0x5DC0, runs 0xF003; carry set when the word was found
+F8C8	c	TC4_FOPEN	lib	fopen: copies the name to 0x61A8 with 0xFF, TC2 0x636A; returns 15 or -1
+F8F2	c	TC4_FCLOSE	lib	fclose (TC2 0x636D)
+F90B	c	TC4_FSEEK	lib	fseek (DOS_SET_POSITION)
+F930	c	TC4_FREAD	lib	fread (DOS_READ, bank 0)
+F961	t	-	check	Error text
+F979	b	TC4_GATE	check	+3DOS call gate, copied to 0x5DC0 at start-up (as 0xDDFD)
+FA3B	c	-	lib	Long arithmetic and compares (accumulators 0xFEDD, 0xFEE5)
+FB82	c	-	lib	== (HL = 1 when HL = DE)
+FC06	c	-	lib	AND
+FC11	c	-	lib	>> (logical)
+FC26	c	-	lib	toupper
+FC3C	c	-	lib	puts
+FC89	c	-	lib	Waits for a key
+FCAD	c	-	lib	strcmp
+FCE6	c	-	lib	C function frame set-up
+FD58	w	TC4_ENDTAB	check	Pointers to the 8 ending strings (index h >> 5)
+FD68	w	TC4_FRAGTAB	check	Pointers to the 128 fragments (index c AND 127; 0 is empty)
+FE68	b	-	check	Variables: binary search bounds 0xFE78 (lo), 0xFE7C (hi), 0xFE80 (mid), 0xFE84, 0xFE88 (file length); word 0xFE8C; decoded word 0xFEE9
+FFF0	t	TC4_UNAME	check	User dictionary name, 0xFF-terminated; Tas-Spell's exit stub writes it

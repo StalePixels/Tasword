@@ -1,0 +1,12 @@
+# Starts TASWORD at the NextZXOS command line, typed after the menu with the settings file that test/mkcfg.py
+# writes (test/run.sh runs it) as C:/SYS/TASWORD.CFG; the steps are in
+# settings.lua.
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+put $TW_RUNS/settings.cfg /sys/TASWORD.CFG
+autostart REM end
+key 9 l
+key 11 .TASWORD{ENTER}
+no-network
+mame -nothrottle
+seconds 200
+timeout 300

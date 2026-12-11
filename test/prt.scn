@@ -1,0 +1,16 @@
+# Installs the capture printer driver (twcap/TWCAP.DRV, make -C test/twcap),
+# then starts TASWORD at the NextZXOS command line, typed after the menu; the steps are in prt.lua, the cases
+# in $TW_PRT (prtsim.py writes them).
+put $TW_ROOT/build/debug/TASWORD /dot/TASWORD
+put $TW_ROOT/build/twcap/TWCAP.DRV /tasword/TWCAP.DRV
+put $TW_ROOT/test/merge.dat /tasword/MERGE.DAT
+put $TW_ROOT/test/plist1.txt /tasword/PLIST1.TXT
+put $TW_ROOT/test/plist2.txt /tasword/PLIST2.TXT
+autostart .install /tasword/TWCAP.DRV
+autostart REM end
+key 9 l
+key 11 .TASWORD{ENTER}
+no-network
+mame -nothrottle
+seconds 3000
+timeout 1500

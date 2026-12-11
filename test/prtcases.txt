@@ -1,0 +1,82 @@
+# Print cases for prtsim.py and prt.lua: the bytes the printer gets, compared
+# between the original (in SkoolKit's simulator) and the port (through the
+# capture driver test/twcap).
+#
+#   case NAME
+#   keys TEXT     the text, typed as in cases.txt
+#   opts N=V ...  the print options: from, to, copies, spacing, single (C
+#                 or S), ff, header, footer, numbers (N or Y), topbot (T or
+#                 B), sides (M or S), startpg, lmargin, ffend (N or Y). An
+#                 option not given gets ENTER.
+#   merge FILE    print with data merge (menu D), FILE (in test/) as the
+#                 data file
+#   then TEXT     keys after the options (and the data file's name): the
+#                 record keys, the answers, the single-sheet waits
+#   file NAME     a file of a print list (test/NAME, /tasword/NAME on the
+#                 SD card)
+#
+# Every case starts on a cleared text. The port keeps the print options
+# between cases, so each case gives every option it depends on.
+
+case basic
+keys Hello world{ENTER}This is the second line.{ENTER}{ENTER}Fourth line
+opts copies=1 spacing=1 single=C ff=N header=N footer=N numbers=N lmargin=0 ffend=N
+
+case spacing
+keys Line one{ENTER}Line two{ENTER}Line three
+opts copies=2 spacing=2 single=C ff=N header=N footer=N numbers=N lmargin=5 ffend=Y
+
+case codes
+keys Pound {SYM x}5 {GRAPH}8elite{GRAPH}7 {GRAPH}1on{GRAPH}{CAPS 1}off
+keys {ENTER}Break{EXT TRUEVIDEO}after{ENTER}F5{EXT INVVIDEO}end{ENTER}{SYM s}a second set
+opts copies=1 spacing=1 single=C ff=N header=N footer=N numbers=N lmargin=0 ffend=N
+
+case pages
+keys The header line{EXT 7}The footer line{EXT 8}Page one{ENTER}more{EXT TRUEVIDEO}
+keys {ENTER}Page two{EXT TRUEVIDEO}{ENTER}Page three
+opts copies=1 spacing=1 single=C ff=Y header=Y footer=Y numbers=Y topbot=B sides=M startpg=3 lmargin=2 ffend=Y
+
+case numbers-sides
+keys One{EXT TRUEVIDEO}{ENTER}Two{EXT TRUEVIDEO}{ENTER}Three
+opts copies=1 spacing=1 single=C ff=Y header=N footer=N numbers=Y topbot=T sides=S startpg=1 lmargin=0 ffend=N
+
+case fullpage
+keys Top{ENTER*54}Bottom
+opts copies=1 spacing=1 single=C ff=Y header=N footer=Y numbers=Y topbot=B sides=M startpg=1 lmargin=0 ffend=Y
+
+case from-to
+keys Line one{ENTER}Line two{ENTER}Line three{ENTER}Line four
+opts from=2 to=3 copies=1 spacing=1 single=C ff=N header=N footer=N numbers=N lmargin=0 ffend=N
+
+case empty-first
+keys {ENTER}Line two{ENTER}Line three{ENTER}Line four
+opts from=2 copies=1 spacing=1 single=C ff=N header=N footer=N numbers=N lmargin=0 ffend=N
+
+case single
+keys Sheet one{EXT TRUEVIDEO}{ENTER}Sheet two
+opts copies=1 spacing=1 single=S header=N footer=N numbers=N lmargin=0 ffend=N
+then {ENTER}
+
+case merge-all
+keys Dear &N,{ENTER}&A{ENTER}Ref &1 &"Your initials"{ENTER}&&V=250 Gold.&& &&V<100 Small.&&{ENTER}
+keys &&C=Yes Chosen&&{ENTER}&&X=1 never&&{ENTER}Total &V, &-.
+opts copies=1 spacing=1 single=C ff=N header=N footer=N numbers=N lmargin=3 ffend=Y
+merge merge.dat
+then AAB{ENTER}{ENTER}CK{ENTER}
+
+case merge-sel
+keys To &N{ENTER}&A{ENTER}&"Note"
+opts copies=1 spacing=1 single=C ff=N header=N footer=N numbers=N lmargin=0 ffend=N
+merge merge.dat
+then SPfirst{ENTER}SPsecond{ENTER}
+
+case plist
+keys ${ENTER}/tasword/PLIST1.TXT{ENTER}/tasword/PLIST2.TXT{ENTER}/tasword/NOFILE.TXT
+opts copies=1 spacing=1 single=C ff=Y header=N footer=N numbers=Y topbot=B sides=M startpg=1 lmargin=0 ffend=Y
+then {ENTER}
+file PLIST1.TXT
+file PLIST2.TXT
+
+case big
+keys Top{ENTER*54}Bottom
+opts copies=28 spacing=1 single=C ff=Y header=N footer=Y numbers=Y topbot=B sides=M startpg=1 lmargin=0 ffend=Y

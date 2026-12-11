@@ -1,0 +1,12 @@
+# The print case of pcust.lua, in the format of prtcases.txt, for
+# prtsim.py: the printer table as pcust.lua leaves it with customise I and
+# T, then one line printed.
+
+case custom
+table 0xFE=27,64,13
+table 0x41=66
+table 0x42=7
+table 0x60=-
+table 0x0A=13,10
+keys AB{SYM x}C
+opts copies=1 spacing=1 single=C ff=N header=N footer=N numbers=N lmargin=0 ffend=N
